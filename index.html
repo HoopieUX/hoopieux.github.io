@@ -1,8 +1,8 @@
 <!doctype html>
 <!--
-  Georgia Hirth portfolio. One file, no frameworks, ready for GitHub Pages.
+  Georgia Hirth portfolio. One file, no frameworks, served by GitHub Pages.
 
-  BEFORE PUSHING, replace these placeholders (search for the ALL-CAPS strings):
+  PLACEHOLDERS still to replace (search for the ALL-CAPS strings):
   1. BOB_MULTI_AGENT_POST_URL  : LinkedIn post about Bob becoming a multi-agent system
   2. BOB_FINISHED_POST_URL     : LinkedIn post about Bob being fully operational
   3. Screenshot placeholders   : each case study has a dashed <figure class="placeholder">.
@@ -19,41 +19,57 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Georgia Hirth | Operations and systems builder</title>
-  <meta name="description" content="Georgia Hirth builds operations systems that start with the person, not the process. SOP documentation cut by 90%; application prep from 60 minutes to 5.">
+  <meta name="description" content="Every broken process has a person inside it. That's where Georgia Hirth starts. SOP documentation cut by 90%; application prep from 60 minutes to 5.">
   <meta property="og:title" content="Georgia Hirth | Operations and systems builder">
-  <meta property="og:description" content="Systems that start with the person inside them. Builds: SOaPy, Bob the Job Tracker, a hiring assessment tool, a compliance-safe chatbot.">
+  <meta property="og:description" content="Every broken process has a person inside it. That's where I start. Builds: SOaPy, Bob the Job Tracker, a hiring assessment tool, a compliance-safe chatbot.">
   <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #22211e;
-      --ink-soft: #5c5a54;
-      --paper: #faf9f6;
+      --ink: #2f3744;
+      --ink-soft: #5a6472;
+      --paper: #f7f9fd;
       --card: #ffffff;
-      --line: #e3e0d8;
-      --accent: #9a3b1c;
-      --accent-soft: #f4ebe4;
+      --line: #dfe4f2;
+      --accent: #3b5bdb;
+      --accent-bright: #4263eb;
+      --lav: #dfe6fd;
+      --lav-border: #b9c6f8;
+      --mint: #c9f7d4;
+      --mint-ink: #1d5c33;
+      --shadow: 0 2px 10px rgba(60, 80, 180, 0.08);
+      --shadow-hover: 0 4px 18px rgba(60, 80, 180, 0.14);
       --max: 46rem;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-      background: var(--paper);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(600px 420px at 85% 8%, rgba(66, 99, 235, 0.07), transparent 70%),
+        radial-gradient(520px 420px at 8% 92%, rgba(66, 99, 235, 0.05), transparent 70%);
+      background-attachment: fixed;
       color: var(--ink);
       line-height: 1.65;
       font-size: 1.0625rem;
     }
-    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; line-height: 1.25; }
-    h1 { font-size: 2.6rem; }
-    h2 { font-size: 1.7rem; margin-bottom: 1rem; }
-    h3 { font-size: 1.15rem; margin: 1.75rem 0 0.5rem; }
+    h1, h2, h3 {
+      font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-weight: 600; line-height: 1.25;
+    }
+    h1 { font-size: 2.5rem; color: var(--accent-bright); letter-spacing: -0.01em; }
+    h2 { font-size: 1.65rem; margin-bottom: 1rem; color: var(--accent-bright); }
+    h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; color: var(--ink); }
     p { margin-bottom: 1rem; max-width: 65ch; }
     a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
     a:hover { text-decoration-thickness: 2px; }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
     ul { margin: 0 0 1rem 0; list-style: none; }
     li { margin-bottom: 0.4rem; padding-left: 1.4rem; position: relative; max-width: 62ch; }
-    li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+    li::before { content: "→"; position: absolute; left: 0; color: var(--accent-bright); }
     main { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem 4rem; }
     section { padding-top: 3.5rem; }
     .view[hidden] { display: none; }
@@ -68,59 +84,105 @@
 
     /* hero */
     .hero { padding-top: 4.5rem; }
-    .hero .kicker { color: var(--accent); font-size: 0.95rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.75rem; }
-    .hero h1 { margin-bottom: 1rem; }
-    .hero .lede { font-size: 1.2rem; }
+    .hero .kicker { color: var(--ink-soft); font-size: 0.95rem; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.75rem; font-weight: 600; }
+    .hero h1 { margin-bottom: 1.25rem; max-width: 22ch; }
     .links { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem; }
     .btn {
-      display: inline-block; padding: 0.55rem 1.1rem; border: 1px solid var(--ink);
-      border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 0.95rem;
+      display: inline-block; padding: 0.55rem 1.2rem; border: 1px solid var(--lav-border);
+      border-radius: 999px; color: var(--ink); background: var(--card); text-decoration: none;
+      font-size: 0.95rem; box-shadow: var(--shadow);
     }
     .btn:hover { border-color: var(--accent); color: var(--accent); }
-    .btn.primary { background: var(--ink); color: var(--paper); }
+    .btn.primary { background: var(--accent-bright); border-color: var(--accent-bright); color: #fff; }
     .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
+    /* how I work cards */
+    .work-cards { display: grid; gap: 1rem; margin-top: 1.5rem; }
+    .work-card {
+      background: var(--card); border-radius: 14px; box-shadow: var(--shadow);
+      border-left: 4px solid var(--accent-bright); padding: 1.2rem 1.4rem;
+    }
+    .work-card h3 { margin: 0 0 0.35rem; }
+    .work-card p { margin: 0; color: var(--ink-soft); font-size: 0.97rem; }
+
     /* builds grid */
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin-top: 1.5rem; }
     .card {
-      display: block; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+      display: block; background: var(--card); border-radius: 14px; box-shadow: var(--shadow);
       padding: 1.4rem 1.4rem 1.2rem; text-decoration: none; color: var(--ink);
     }
-    .card:hover { border-color: var(--accent); }
+    .card:hover { box-shadow: var(--shadow-hover); }
     .card h3 { margin: 0 0 0.4rem; }
     .card p { font-size: 0.95rem; color: var(--ink-soft); margin-bottom: 0.75rem; }
-    .card .metric { font-family: Georgia, serif; color: var(--accent); font-size: 1.05rem; }
+    .card .metric { font-family: "Poppins", ui-sans-serif, sans-serif; font-weight: 600; color: var(--accent-bright); font-size: 1rem; }
     .card .more { font-size: 0.9rem; color: var(--accent); }
     .also { margin-top: 1.25rem; font-size: 0.95rem; color: var(--ink-soft); max-width: 65ch; }
 
-    /* experience */
-    .role { border-top: 1px solid var(--line); padding: 1.1rem 0; }
-    .role:last-of-type { border-bottom: 1px solid var(--line); }
-    .role h3 { margin: 0; font-size: 1.05rem; }
+    /* experience timeline */
+    .timeline { position: relative; padding-left: 1.75rem; margin-top: 1.5rem; }
+    .timeline::before {
+      content: ""; position: absolute; left: 0.4rem; top: 0.5rem; bottom: 0.5rem;
+      width: 2px; background: var(--lav-border);
+    }
+    .role { position: relative; padding: 0 0 1.6rem; }
+    .role::before {
+      content: ""; position: absolute; left: -1.75rem; top: 0.45rem;
+      width: 0.85rem; height: 0.85rem; border-radius: 50%;
+      background: var(--accent-bright); border: 2px solid var(--paper);
+    }
+    .role h3 { margin: 0; font-size: 1.02rem; }
     .role .meta { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 0.5rem; }
     .role p, .role li { font-size: 0.97rem; }
     .creds { margin-top: 2rem; }
 
     /* case studies */
     .back { display: inline-block; margin-top: 2.5rem; font-size: 0.95rem; text-decoration: none; }
-    .case h1 { font-size: 2rem; margin: 0.75rem 0 0.25rem; }
+    .badge {
+      display: inline-block; background: var(--lav); border: 1px solid var(--lav-border);
+      color: var(--accent); border-radius: 999px; padding: 0.15rem 0.8rem;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      margin: 1.25rem 0 0.5rem;
+    }
+    .case h1 { font-size: 2rem; margin: 0.25rem 0 0.25rem; }
     .case .sub { color: var(--ink-soft); font-size: 1.05rem; margin-bottom: 2rem; }
-    .case h2 { font-size: 1.25rem; margin: 2.25rem 0 0.6rem; }
+    .case h2 { font-size: 1.25rem; margin: 2.25rem 0 0.6rem; color: var(--ink); }
     .tools { font-size: 0.95rem; color: var(--ink-soft); }
     .case-links { margin-top: 1rem; }
+    .result-callout {
+      display: flex; gap: 0.7rem; align-items: flex-start;
+      background: var(--mint); color: var(--mint-ink);
+      border-radius: 14px; padding: 1.1rem 1.3rem; margin: 0.5rem 0 1rem; max-width: 65ch;
+    }
+    .result-callout .tick { font-weight: 700; line-height: 1.65; }
+    .result-callout p { margin: 0; color: var(--mint-ink); }
+    .aside-quote {
+      border-left: 3px solid var(--accent-bright); padding-left: 1rem;
+      color: var(--ink-soft); margin: 1rem 0; max-width: 62ch;
+    }
+
+    /* contact */
+    .contact-cards { display: grid; gap: 0.9rem; margin-top: 1.5rem; max-width: 30rem; }
+    .contact-card {
+      display: block; background: var(--lav); border: 1px solid var(--lav-border);
+      border-radius: 14px; padding: 1rem 1.3rem; text-decoration: none; color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+    .contact-card:hover { box-shadow: var(--shadow-hover); border-color: var(--accent); }
+    .contact-card strong { font-family: "Poppins", ui-sans-serif, sans-serif; font-weight: 600; display: block; }
+    .contact-card span { color: var(--ink-soft); font-size: 0.95rem; }
 
     /* figures */
     figure { margin: 1.75rem 0; }
-    figure svg { width: 100%; height: auto; display: block; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+    figure svg { width: 100%; height: auto; display: block; background: var(--card); border-radius: 14px; box-shadow: var(--shadow); }
     figcaption { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.5rem; }
     .placeholder {
-      border: 2px dashed var(--line); border-radius: 10px; padding: 2.5rem 1.5rem;
+      border: 2px dashed var(--lav-border); border-radius: 14px; padding: 2.5rem 1.5rem;
       text-align: center; color: var(--ink-soft); font-size: 0.95rem; background: var(--card);
     }
 
     /* svg diagram styles */
     .d-box { fill: var(--card); stroke: var(--ink-soft); stroke-width: 1; rx: 8; }
-    .d-box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1; rx: 8; }
+    .d-box-accent { fill: var(--lav); stroke: var(--accent-bright); stroke-width: 1; rx: 8; }
     .d-text { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; fill: var(--ink); }
     .d-label { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 12px; fill: var(--ink-soft); }
     .d-strong { font-weight: 600; }
@@ -129,7 +191,7 @@
     footer { max-width: var(--max); margin: 0 auto; padding: 2rem 1.25rem 3rem; font-size: 0.85rem; color: var(--ink-soft); }
 
     @media (max-width: 640px) {
-      h1 { font-size: 2rem; }
+      h1 { font-size: 1.9rem; }
       .hero { padding-top: 3rem; }
       .grid { grid-template-columns: 1fr; }
     }
@@ -140,7 +202,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L8,4 L0,8" fill="none" stroke="#5c5a54" stroke-width="1.2"/>
+      <path d="M0,0 L8,4 L0,8" fill="none" stroke="#5a6472" stroke-width="1.2"/>
     </marker>
   </defs>
 </svg>
@@ -151,6 +213,7 @@
   <div id="view-home" class="view">
 
     <nav class="site-nav" aria-label="Site">
+      <a href="#how">How I work</a>
       <a href="#about">About</a>
       <a href="#builds">Builds</a>
       <a href="#experience">Experience</a>
@@ -158,14 +221,31 @@
     </nav>
 
     <section class="hero" aria-label="Introduction">
-      <p class="kicker">Operations and systems builder</p>
-      <h1>Georgia Hirth</h1>
-      <p class="lede">I build operations systems that start with the person, not the process.</p>
-      <p>Most people building automations ask "does it work?". I ask "does it work for the person using it?". Mapping the problem comes before touching any tools; the result is systems people actually use, and serious time back. SOP documentation cut by 90%. Application prep from 60 minutes to 5. Failure detection from 3 days to 3 hours.</p>
+      <p class="kicker">Georgia Hirth · Operations and systems builder</p>
+      <h1>Every broken process has a person inside it. That's where I start.</h1>
+      <p>Five years of fixing systems around the people who actually use them. SOP documentation cut by 90%. Application prep from 60 minutes to 5. Failure detection from 3 days to 3 hours.</p>
       <div class="links">
         <a class="btn primary" href="https://www.linkedin.com/in/georgiahirth" rel="me">LinkedIn</a>
         <a class="btn" href="https://github.com/HoopieUX" rel="me">GitHub</a>
         <a class="btn" href="#builds">See the builds</a>
+      </div>
+    </section>
+
+    <section id="how" aria-label="How I work">
+      <h2>How I work</h2>
+      <div class="work-cards">
+        <div class="work-card">
+          <h3>First question: does it work for the person using it?</h3>
+          <p>Not just technically; in their actual day. If the person it's built for can't use it comfortably, the build isn't finished.</p>
+        </div>
+        <div class="work-card">
+          <h3>Map before touching tools</h3>
+          <p>Understanding the problem comes before opening a single app. The thinking always comes before the technology.</p>
+        </div>
+        <div class="work-card">
+          <h3>Measure adoption, not just output</h3>
+          <p>If people aren't using what I built, it didn't work. The builds below are the proof.</p>
+        </div>
       </div>
     </section>
 
@@ -215,79 +295,81 @@
     <section id="experience" aria-label="Experience and credentials">
       <h2>Experience</h2>
 
-      <div class="role">
-        <h3>AI &amp; Automation Projects, Freelance</h3>
-        <p class="meta">Jul 2025 to present</p>
-        <ul>
-          <li>Built SOaPy, Bob and the hiring assessment tool above; the builds grid is the evidence.</li>
-        </ul>
-      </div>
+      <div class="timeline">
+        <div class="role">
+          <h3>AI &amp; Automation Projects, Freelance</h3>
+          <p class="meta">Jul 2025 to present</p>
+          <ul>
+            <li>Built SOaPy, Bob and the hiring assessment tool above; the builds grid is the evidence.</li>
+          </ul>
+        </div>
 
-      <div class="role">
-        <h3>Technical Operations Assistant, Business Networking Institute</h3>
-        <p class="meta">Jan to Apr 2026</p>
-        <ul>
-          <li>Redesigned the new member application workflow: found 10+ silent failure points and designed the automation that cut detection time from 3 days to 3 hours.</li>
-          <li>Worked fully async across time zones with zero scheduled meetings; clear written updates and proactive risk flagging.</li>
-        </ul>
-      </div>
+        <div class="role">
+          <h3>Technical Operations Assistant, Business Networking Institute</h3>
+          <p class="meta">Jan to Apr 2026</p>
+          <ul>
+            <li>Redesigned the new member application workflow: found 10+ silent failure points and designed the automation that cut detection time from 3 days to 3 hours.</li>
+            <li>Worked fully async across time zones with zero scheduled meetings; clear written updates and proactive risk flagging.</li>
+          </ul>
+        </div>
 
-      <div class="role">
-        <h3>Operations Associate, Kimolian Academy</h3>
-        <p class="meta">Jun 2024 to Apr 2025</p>
-        <ul>
-          <li>Built grant-tracking systems: 100% on-time submissions, a successful CIC application and a £5k bid won.</li>
-          <li>Led end-to-end delivery of 5+ product design workshops for 40+ women.</li>
-        </ul>
-      </div>
+        <div class="role">
+          <h3>Operations Associate, Kimolian Academy</h3>
+          <p class="meta">Jun 2024 to Apr 2025</p>
+          <ul>
+            <li>Built grant-tracking systems: 100% on-time submissions, a successful CIC application and a £5k bid won.</li>
+            <li>Led end-to-end delivery of 5+ product design workshops for 40+ women.</li>
+          </ul>
+        </div>
 
-      <div class="role">
-        <h3>Product Ops Lead (AI), Anna Money</h3>
-        <p class="meta">Apr to May 2024</p>
-        <ul>
-          <li>Led a one-month sprint that drove a 70% increase in usage of the AI taxbot through context engineering; accuracy up 5%, with two more accountancy exams passed, validated by cross-testing with Claude.</li>
-          <li>Represented the bot in customer demos and an industry panel.</li>
-        </ul>
-      </div>
+        <div class="role">
+          <h3>Product Ops Lead (AI), Anna Money</h3>
+          <p class="meta">Apr to May 2024</p>
+          <ul>
+            <li>Led a one-month sprint that drove a 70% increase in usage of the AI taxbot through context engineering; accuracy up 5%, with two more accountancy exams passed, validated by cross-testing with Claude.</li>
+            <li>Represented the bot in customer demos and an industry panel.</li>
+          </ul>
+        </div>
 
-      <div class="role">
-        <h3>Product Designer, Kimolian Academy</h3>
-        <p class="meta">Aug 2023 to Mar 2024</p>
-        <ul>
-          <li>Designed features for a digital community platform that contributed to a 30 to 40% rise in subscriptions; 30+ interviews and 9 focus groups synthesised into 8 stakeholder profiles.</li>
-        </ul>
-      </div>
+        <div class="role">
+          <h3>Product Designer, Kimolian Academy</h3>
+          <p class="meta">Aug 2023 to Mar 2024</p>
+          <ul>
+            <li>Designed features for a digital community platform that contributed to a 30 to 40% rise in subscriptions; 30+ interviews and 9 focus groups synthesised into 8 stakeholder profiles.</li>
+          </ul>
+        </div>
 
-      <div class="role">
-        <h3>Programme Coordinator, Capital City College Group</h3>
-        <p class="meta">Nov 2022 to Feb 2023</p>
-        <ul>
-          <li>Created two one-month employment programmes for adult learners; a 70% increase in completion rates, up from 35% in the first programme.</li>
-        </ul>
-      </div>
+        <div class="role">
+          <h3>Programme Coordinator, Capital City College Group</h3>
+          <p class="meta">Nov 2022 to Feb 2023</p>
+          <ul>
+            <li>Created two one-month employment programmes for adult learners; a 70% increase in completion rates, up from 35% in the first programme.</li>
+          </ul>
+        </div>
 
-      <div class="role">
-        <h3>Event Operations Manager &amp; Host, Steamed Egg</h3>
-        <p class="meta">Nov 2020 to Feb 2022</p>
-        <ul>
-          <li>Ran end-to-end operations for 100+ virtual team-building events for clients including Uber; cut operational friction by 45% by automating client onboarding with Zapier and HubSpot.</li>
-        </ul>
-      </div>
+        <div class="role">
+          <h3>Event Operations Manager &amp; Host, Steamed Egg</h3>
+          <p class="meta">Nov 2020 to Feb 2022</p>
+          <ul>
+            <li>Ran end-to-end operations for 100+ virtual team-building events for clients including Uber; cut operational friction by 45% by automating client onboarding with Zapier and HubSpot.</li>
+          </ul>
+        </div>
 
-      <div class="role">
-        <h3>Project Executive &amp; Financial Administrator, Hogarth (Apple)</h3>
-        <p class="meta">Jul to Dec 2019</p>
-        <ul>
-          <li>Invoice processing for 250+ freelancers; logistics for a 300+ person worldwide trip.</li>
-        </ul>
-      </div>
+        <div class="role">
+          <h3>Project Executive &amp; Financial Administrator, Hogarth (Apple)</h3>
+          <p class="meta">Jul to Dec 2019</p>
+          <ul>
+            <li>Invoice processing for 250+ freelancers; logistics for a 300+ person worldwide trip.</li>
+          </ul>
+        </div>
 
-      <div class="role">
-        <h3>Office Manager, Unity PR</h3>
-        <p class="meta">May 2018 to Jun 2019</p>
-        <ul>
-          <li>Daily operations, IT and vendor relations for a 40-person team, plus diaries for two senior executives.</li>
-        </ul>
+        <div class="role">
+          <h3>Office Manager, Unity PR</h3>
+          <p class="meta">May 2018 to Jun 2019</p>
+          <ul>
+            <li>Daily operations, IT and vendor relations for a 40-person team, plus diaries for two senior executives.</li>
+          </ul>
+        </div>
       </div>
 
       <div class="creds">
@@ -301,12 +383,18 @@
     </section>
 
     <section id="contact" aria-label="Contact">
-      <h2>Contact</h2>
+      <h2>If you've got a process that's quietly eating someone's time, I'd like to hear about it.</h2>
       <p>The quickest way to reach me is LinkedIn; the builds live on GitHub.</p>
       <p>Open to operations and systems roles, especially where AI automation and no-code building are part of the work.</p>
-      <div class="links">
-        <a class="btn primary" href="https://www.linkedin.com/in/georgiahirth" rel="me">Message me on LinkedIn</a>
-        <a class="btn" href="https://github.com/HoopieUX" rel="me">GitHub</a>
+      <div class="contact-cards">
+        <a class="contact-card" href="https://www.linkedin.com/in/georgiahirth" rel="me">
+          <strong>LinkedIn</strong>
+          <span>linkedin.com/in/georgiahirth</span>
+        </a>
+        <a class="contact-card" href="https://github.com/HoopieUX" rel="me">
+          <strong>GitHub</strong>
+          <span>github.com/HoopieUX</span>
+        </a>
       </div>
     </section>
 
@@ -315,6 +403,7 @@
   <!-- ============ SOAPY ============ -->
   <div id="view-soapy" class="view case" hidden>
     <a class="back" href="#/">&larr; All builds</a>
+    <p class="badge">Project 1</p>
     <h1>SOaPy, the SOP builder</h1>
     <p class="sub">A chatbot that turns undocumented processes into step-by-step SOPs. Documentation time cut by 90%.</p>
 
@@ -378,7 +467,8 @@
     <p class="tools">Python, Streamlit, Claude API, Claude Code, Notion API, Loom.</p>
 
     <h2>Result</h2>
-    <p>Documentation time cut by 90%, with quality, safety and compliance standards maintained. The SOPs land in a working backlog rather than an archive; open Notion and see immediately what needs review and what is done.</p>
+    <div class="result-callout"><span class="tick">✓</span><p>Documentation time cut by 90%, with quality, safety and compliance standards maintained.</p></div>
+    <p>The SOPs land in a working backlog rather than an archive; open Notion and see immediately what needs review and what is done.</p>
 
     <a class="back" href="#/">&larr; All builds</a>
   </div>
@@ -386,6 +476,7 @@
   <!-- ============ BOB ============ -->
   <div id="view-bob" class="view case" hidden>
     <a class="back" href="#/">&larr; All builds</a>
+    <p class="badge">Project 2</p>
     <h1>Bob the Job Tracker</h1>
     <p class="sub">A multi-agent Zapier system for job applications. Manual prep down 92%; 60 minutes to 5.</p>
 
@@ -443,7 +534,8 @@
     <p class="tools">Zapier AI agents and the callAgent tool, Zapier Chrome extension, Google Sheets, Google Docs.</p>
 
     <h2>Result</h2>
-    <p>Manual prep down 92%; 60 minutes to 5. Find a role, hit run, and everything is scored, logged and drafted before the kettle boils.</p>
+    <div class="result-callout"><span class="tick">✓</span><p>Manual prep down 92%; 60 minutes to 5.</p></div>
+    <p>Find a role, hit run, and everything is scored, logged and drafted before the kettle boils.</p>
     <p class="case-links">
       See it: <a href="https://github.com/HoopieUX/bob-the-job-tracker">public repo on GitHub</a> &middot;
       <a href="BOB_MULTI_AGENT_POST_URL">post: Bob becomes a multi-agent system</a> &middot;
@@ -456,8 +548,9 @@
   <!-- ============ HIRING TOOL ============ -->
   <div id="view-hiring" class="view case" hidden>
     <a class="back" href="#/">&larr; All builds</a>
+    <p class="badge">Project 3 · AI safety hackathon, 3rd place</p>
     <h1>People ops hiring assessment tool</h1>
-    <p class="sub">Built by a team of three at an AI safety hackathon; placed 3rd. Surfaced 200+ qualified candidates where keyword search found 20.</p>
+    <p class="sub">Built by a team of three at an AI safety hackathon. Surfaced 200+ qualified candidates where keyword search found 20.</p>
 
     <h2>Problem</h2>
     <p>Hiring in AI safety filters on keywords and credentials. Candidates apply in silence with no feedback and no idea where they fell short; small organisations lack the bandwidth to review properly, so shortcuts win.</p>
@@ -504,7 +597,7 @@
     <p class="tools">Claude and Claude Code (rubric and proof of concept), Zapier (AI literacy rubric), Jack &amp; Jill (discovery and validation), Gamma and GitHub (presentation and documentation).</p>
 
     <h2>Result</h2>
-    <p>3rd place out of nearly 30 teams. Tested against a real role: standard keyword search returned 20 candidates; our rubric surfaced 200+, with consistent scoring beyond credentials.</p>
+    <div class="result-callout"><span class="tick">✓</span><p>3rd place out of nearly 30 teams; 200+ qualified candidates surfaced where keyword search found 20, with consistent scoring beyond credentials.</p></div>
     <p class="case-links">
       See it: <a href="https://github.com/HoopieUX/calibre-ai-safety-hackathon">hackathon repo</a> &middot;
       <a href="https://github.com/HoopieUX/adaptive-interview-concept">adaptive interview concept</a>
@@ -516,8 +609,9 @@
   <!-- ============ CHATBOT ============ -->
   <div id="view-chatbot" class="view case" hidden>
     <a class="back" href="#/">&larr; All builds</a>
+    <p class="badge">Project 4 · Client work</p>
     <h1>Ethical Investment chatbot</h1>
-    <p class="sub">Client work: a compliance-safe support chatbot for a UK ethical finance platform.</p>
+    <p class="sub">A compliance-safe support chatbot for a UK ethical finance platform.</p>
 
     <h2>Problem</h2>
     <p>Ethical Investment, a UK ethical finance platform supporting council infrastructure projects, had a chatbot users did not trust. Key information was buried in long help articles; answers were vague enough to risk sounding like investment advice; and there was no live help, so anxious users emailed support instead. The team ended up repeating themselves on questions the bot should have handled.</p>
@@ -571,7 +665,7 @@
 
     <h2>Result</h2>
     <p>Compliance-safe by design: every risky question routes to official documents. Common questions handled instantly, so the support team deals with complaints and edge cases instead of repeats. Users ask natural questions and get short, human answers.</p>
-    <p>No numbers on this one; it is client work and I only publish metrics I can stand behind.</p>
+    <p class="aside-quote">No numbers on this one; it is client work and I only publish metrics I can stand behind.</p>
 
     <a class="back" href="#/">&larr; All builds</a>
   </div>
