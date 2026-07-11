@@ -1,0 +1,625 @@
+<!doctype html>
+<!--
+  Georgia Hirth portfolio. One file, no frameworks, ready for GitHub Pages.
+
+  BEFORE PUSHING, replace these placeholders (search for the ALL-CAPS strings):
+  1. BOB_MULTI_AGENT_POST_URL  : LinkedIn post about Bob becoming a multi-agent system
+  2. BOB_FINISHED_POST_URL     : LinkedIn post about Bob being fully operational
+  3. Screenshot placeholders   : each case study has a dashed <figure class="placeholder">.
+     Swap the whole figure for:
+       <figure>
+         <img src="images/your-screenshot.png" alt="Describe what the screenshot shows">
+         <figcaption>Caption text</figcaption>
+       </figure>
+     (Create an images/ folder next to this file, or use a full URL.)
+  4. Optional headshot         : same placeholder pattern, in the About section.
+-->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Georgia Hirth | Operations and systems builder</title>
+  <meta name="description" content="Georgia Hirth builds operations systems that start with the person, not the process. SOP documentation cut by 90%; application prep from 60 minutes to 5.">
+  <meta property="og:title" content="Georgia Hirth | Operations and systems builder">
+  <meta property="og:description" content="Systems that start with the person inside them. Builds: SOaPy, Bob the Job Tracker, a hiring assessment tool, a compliance-safe chatbot.">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --ink: #22211e;
+      --ink-soft: #5c5a54;
+      --paper: #faf9f6;
+      --card: #ffffff;
+      --line: #e3e0d8;
+      --accent: #9a3b1c;
+      --accent-soft: #f4ebe4;
+      --max: 46rem;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 1.0625rem;
+    }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; line-height: 1.25; }
+    h1 { font-size: 2.6rem; }
+    h2 { font-size: 1.7rem; margin-bottom: 1rem; }
+    h3 { font-size: 1.15rem; margin: 1.75rem 0 0.5rem; }
+    p { margin-bottom: 1rem; max-width: 65ch; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    ul { margin: 0 0 1rem 0; list-style: none; }
+    li { margin-bottom: 0.4rem; padding-left: 1.4rem; position: relative; max-width: 62ch; }
+    li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+    main { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem 4rem; }
+    section { padding-top: 3.5rem; }
+    .view[hidden] { display: none; }
+
+    /* header / nav */
+    .site-nav {
+      display: flex; flex-wrap: wrap; gap: 1.25rem;
+      padding: 1.5rem 0 0; font-size: 0.95rem;
+    }
+    .site-nav a { color: var(--ink-soft); text-decoration: none; }
+    .site-nav a:hover { color: var(--accent); }
+
+    /* hero */
+    .hero { padding-top: 4.5rem; }
+    .hero .kicker { color: var(--accent); font-size: 0.95rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .hero h1 { margin-bottom: 1rem; }
+    .hero .lede { font-size: 1.2rem; }
+    .links { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .btn {
+      display: inline-block; padding: 0.55rem 1.1rem; border: 1px solid var(--ink);
+      border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 0.95rem;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--ink); color: var(--paper); }
+    .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* builds grid */
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+    .card {
+      display: block; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+      padding: 1.4rem 1.4rem 1.2rem; text-decoration: none; color: var(--ink);
+    }
+    .card:hover { border-color: var(--accent); }
+    .card h3 { margin: 0 0 0.4rem; }
+    .card p { font-size: 0.95rem; color: var(--ink-soft); margin-bottom: 0.75rem; }
+    .card .metric { font-family: Georgia, serif; color: var(--accent); font-size: 1.05rem; }
+    .card .more { font-size: 0.9rem; color: var(--accent); }
+    .also { margin-top: 1.25rem; font-size: 0.95rem; color: var(--ink-soft); max-width: 65ch; }
+
+    /* experience */
+    .role { border-top: 1px solid var(--line); padding: 1.1rem 0; }
+    .role:last-of-type { border-bottom: 1px solid var(--line); }
+    .role h3 { margin: 0; font-size: 1.05rem; }
+    .role .meta { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 0.5rem; }
+    .role p, .role li { font-size: 0.97rem; }
+    .creds { margin-top: 2rem; }
+
+    /* case studies */
+    .back { display: inline-block; margin-top: 2.5rem; font-size: 0.95rem; text-decoration: none; }
+    .case h1 { font-size: 2rem; margin: 0.75rem 0 0.25rem; }
+    .case .sub { color: var(--ink-soft); font-size: 1.05rem; margin-bottom: 2rem; }
+    .case h2 { font-size: 1.25rem; margin: 2.25rem 0 0.6rem; }
+    .tools { font-size: 0.95rem; color: var(--ink-soft); }
+    .case-links { margin-top: 1rem; }
+
+    /* figures */
+    figure { margin: 1.75rem 0; }
+    figure svg { width: 100%; height: auto; display: block; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+    figcaption { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.5rem; }
+    .placeholder {
+      border: 2px dashed var(--line); border-radius: 10px; padding: 2.5rem 1.5rem;
+      text-align: center; color: var(--ink-soft); font-size: 0.95rem; background: var(--card);
+    }
+
+    /* svg diagram styles */
+    .d-box { fill: var(--card); stroke: var(--ink-soft); stroke-width: 1; rx: 8; }
+    .d-box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1; rx: 8; }
+    .d-text { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; fill: var(--ink); }
+    .d-label { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 12px; fill: var(--ink-soft); }
+    .d-strong { font-weight: 600; }
+    .d-arrow { stroke: var(--ink-soft); stroke-width: 1.2; fill: none; marker-end: url(#arr); }
+
+    footer { max-width: var(--max); margin: 0 auto; padding: 2rem 1.25rem 3rem; font-size: 0.85rem; color: var(--ink-soft); }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 2rem; }
+      .hero { padding-top: 3rem; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L8,4 L0,8" fill="none" stroke="#5c5a54" stroke-width="1.2"/>
+    </marker>
+  </defs>
+</svg>
+
+<main>
+
+  <!-- ============ HOME ============ -->
+  <div id="view-home" class="view">
+
+    <nav class="site-nav" aria-label="Site">
+      <a href="#about">About</a>
+      <a href="#builds">Builds</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <section class="hero" aria-label="Introduction">
+      <p class="kicker">Operations and systems builder</p>
+      <h1>Georgia Hirth</h1>
+      <p class="lede">I build operations systems that start with the person, not the process.</p>
+      <p>Most people building automations ask "does it work?". I ask "does it work for the person using it?". Mapping the problem comes before touching any tools; the result is systems people actually use, and serious time back. SOP documentation cut by 90%. Application prep from 60 minutes to 5. Failure detection from 3 days to 3 hours.</p>
+      <div class="links">
+        <a class="btn primary" href="https://www.linkedin.com/in/georgiahirth" rel="me">LinkedIn</a>
+        <a class="btn" href="https://github.com/HoopieUX" rel="me">GitHub</a>
+        <a class="btn" href="#builds">See the builds</a>
+      </div>
+    </section>
+
+    <section id="about" aria-label="About">
+      <h2>About</h2>
+      <p>Squiggly career, named plainly: fine art degree, product design, operations, and now AI and automation, self-taught and documented publicly as I go.</p>
+      <p>Five years in tech taught me the system is never the hard part; the person inside it is. I design ops and automation the way a product designer would: map how work actually flows rather than how it should flow on paper, and ship the tool someone uses every day over the technically correct one that gets abandoned.</p>
+      <p>I name my agents (Bob, SOaPy, Lofty) because it amuses me and helps me remember what they do.</p>
+      <p>Tools I actually use: Claude and Claude Code, Zapier, Notion, Python, Google Workspace, Streamlit, Figma.</p>
+      <p>Away from the keyboard I am a hula hooper. There is also beekeeping; the bees run their own operations.</p>
+      <!-- Optional headshot: replace this figure with <figure><img src="images/headshot.jpg" alt="Georgia Hirth"></figure> or delete it. -->
+      <figure class="placeholder">Optional photo placeholder. Add a headshot here, or delete this box.</figure>
+    </section>
+
+    <section id="builds" aria-label="Builds">
+      <h2>Builds</h2>
+      <p>Four systems, each built around a person who was losing time. The case studies show the thinking, not just the tools.</p>
+      <div class="grid">
+        <a class="card" href="#/soapy">
+          <h3>SOaPy, the SOP builder</h3>
+          <p>A chatbot that turns undocumented processes into step-by-step SOPs. Built with Claude Code; reads and writes Notion.</p>
+          <p class="metric">Documentation time cut by 90%</p>
+          <span class="more">Read the case study</span>
+        </a>
+        <a class="card" href="#/bob">
+          <h3>Bob the Job Tracker</h3>
+          <p>A multi-agent Zapier system that logs roles, scores my CV against the job description and drafts the cover letter.</p>
+          <p class="metric">Prep down 92%; 60 minutes to 5</p>
+          <span class="more">Read the case study</span>
+        </a>
+        <a class="card" href="#/hiring">
+          <h3>People ops hiring assessment tool</h3>
+          <p>Scores candidates on judgment, not just credentials. Built by a team of three at an AI safety hackathon; placed 3rd.</p>
+          <p class="metric">200+ qualified candidates vs 20</p>
+          <span class="more">Read the case study</span>
+        </a>
+        <a class="card" href="#/chatbot">
+          <h3>Ethical Investment chatbot</h3>
+          <p>Client work: a compliance-safe support chatbot for a UK ethical finance platform. No financial advice, ever.</p>
+          <p class="metric">Safe by design, updated in minutes</p>
+          <span class="more">Read the case study</span>
+        </a>
+      </div>
+      <p class="also">Also built: Lofty, the timesheet agent; a Zapier agent that reads my calendar and logs freelance hours into Google Sheets. Yes, there is a naming theme.</p>
+    </section>
+
+    <section id="experience" aria-label="Experience and credentials">
+      <h2>Experience</h2>
+
+      <div class="role">
+        <h3>AI &amp; Automation Projects, Freelance</h3>
+        <p class="meta">Jul 2025 to present</p>
+        <ul>
+          <li>Built SOaPy, Bob and the hiring assessment tool above; the builds grid is the evidence.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <h3>Technical Operations Assistant, Business Networking Institute</h3>
+        <p class="meta">Jan to Apr 2026</p>
+        <ul>
+          <li>Redesigned the new member application workflow: found 10+ silent failure points and designed the automation that cut detection time from 3 days to 3 hours.</li>
+          <li>Worked fully async across time zones with zero scheduled meetings; clear written updates and proactive risk flagging.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <h3>Operations Associate, Kimolian Academy</h3>
+        <p class="meta">Jun 2024 to Apr 2025</p>
+        <ul>
+          <li>Built grant-tracking systems: 100% on-time submissions, a successful CIC application and a £5k bid won.</li>
+          <li>Led end-to-end delivery of 5+ product design workshops for 40+ women.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <h3>Product Ops Lead (AI), Anna Money</h3>
+        <p class="meta">Apr to May 2024</p>
+        <ul>
+          <li>Led a one-month sprint that drove a 70% increase in usage of the AI taxbot through context engineering; accuracy up 5%, with two more accountancy exams passed, validated by cross-testing with Claude.</li>
+          <li>Represented the bot in customer demos and an industry panel.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <h3>Product Designer, Kimolian Academy</h3>
+        <p class="meta">Aug 2023 to Mar 2024</p>
+        <ul>
+          <li>Designed features for a digital community platform that contributed to a 30 to 40% rise in subscriptions; 30+ interviews and 9 focus groups synthesised into 8 stakeholder profiles.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <h3>Programme Coordinator, Capital City College Group</h3>
+        <p class="meta">Nov 2022 to Feb 2023</p>
+        <ul>
+          <li>Created two one-month employment programmes for adult learners; a 70% increase in completion rates, up from 35% in the first programme.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <h3>Event Operations Manager &amp; Host, Steamed Egg</h3>
+        <p class="meta">Nov 2020 to Feb 2022</p>
+        <ul>
+          <li>Ran end-to-end operations for 100+ virtual team-building events for clients including Uber; cut operational friction by 45% by automating client onboarding with Zapier and HubSpot.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <h3>Project Executive &amp; Financial Administrator, Hogarth (Apple)</h3>
+        <p class="meta">Jul to Dec 2019</p>
+        <ul>
+          <li>Invoice processing for 250+ freelancers; logistics for a 300+ person worldwide trip.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <h3>Office Manager, Unity PR</h3>
+        <p class="meta">May 2018 to Jun 2019</p>
+        <ul>
+          <li>Daily operations, IT and vendor relations for a 40-person team, plus diaries for two senior executives.</li>
+        </ul>
+      </div>
+
+      <div class="creds">
+        <h2>Credentials</h2>
+        <ul>
+          <li>Kimolian Academy, Product Management, 2023</li>
+          <li>CareerFoundry, UX Design, 2022</li>
+          <li>Nottingham Trent University, Fine Art BA (Hons), 2:1</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" aria-label="Contact">
+      <h2>Contact</h2>
+      <p>The quickest way to reach me is LinkedIn; the builds live on GitHub.</p>
+      <p>Open to operations and systems roles, especially where AI automation and no-code building are part of the work.</p>
+      <div class="links">
+        <a class="btn primary" href="https://www.linkedin.com/in/georgiahirth" rel="me">Message me on LinkedIn</a>
+        <a class="btn" href="https://github.com/HoopieUX" rel="me">GitHub</a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============ SOAPY ============ -->
+  <div id="view-soapy" class="view case" hidden>
+    <a class="back" href="#/">&larr; All builds</a>
+    <h1>SOaPy, the SOP builder</h1>
+    <p class="sub">A chatbot that turns undocumented processes into step-by-step SOPs. Documentation time cut by 90%.</p>
+
+    <h2>Problem</h2>
+    <p>Every team has processes that live in one person's head. Writing them down is tedious; there is back-and-forth, clarifications, corrections, and the question of how many times you can ask your manager the same thing before it becomes a problem.</p>
+    <p>Documenting automations you have already built is worse: screenshots, copy-paste, hours of admin. It felt like archaeology, not documentation.</p>
+
+    <h2>How I thought about it</h2>
+    <p>SOaPy started as a failure. The first version was an SOP assistant inside Notion; the review framework held up exactly as designed, but every trigger opened a new page and broke context. Right problem, wrong tool. Better prompting does not fix a mismatch between how a tool works and how the workflow actually runs, so I scrapped it and built the chatbot it should have been.</p>
+    <p>Model choice got the same treatment. I tested Ollama to avoid API costs; Llama 3.1 read the rules and then did what it wanted anyway. Claude followed the same system prompt first try. Complex multi-rule behaviour needs a frontier model, and that decision belongs before the build, not after.</p>
+    <p>Then I tested it on someone who builds automations for a living: Russell McBride at NoCodeOps by Zapier, on one of his live workflows. Peer-review nervous is a different kind of nervous. Two changes came out of it: the automation opportunities section stayed even for finished automations (there are always the nice-to-haves; it is "what to revisit", not "what to automate"), and SOaPy now draws a flow diagram, because a list of steps does not show you the shape of the flow.</p>
+
+    <h2>What I built</h2>
+    <p>A standalone chatbot with three modes, auto-detected from what you give it:</p>
+    <ul>
+      <li>Paste a doc: a structured review, sorted into blockers, risks and polish</li>
+      <li>Describe a process: it asks eight questions, one at a time, then writes the formatted SOP</li>
+      <li>Attach screenshots of an automation: it documents exactly what is visible, nothing more</li>
+    </ul>
+    <p>Every SOP saves to a structured Notion database with name, unique ID, mode, status and date captured at creation. Metadata captured at creation is the only metadata that actually gets filled in; ask someone to tag a document after they have moved on and they will not.</p>
+
+    <figure aria-label="SOaPy before and after diagram">
+      <svg viewBox="0 0 640 300" role="img" aria-labelledby="soapy-d-title">
+        <title id="soapy-d-title">Before: process in someone's head, back-and-forth questions, hours of writing. After: input goes to SOaPy's three modes, out comes a structured SOP saved to a Notion database.</title>
+        <text x="24" y="36" class="d-text d-strong">Before</text>
+        <rect x="24" y="52" width="160" height="52" class="d-box"/>
+        <text x="40" y="74" class="d-text">Process lives in</text>
+        <text x="40" y="92" class="d-text">someone's head</text>
+        <path d="M184 78 H222" class="d-arrow"/>
+        <rect x="226" y="52" width="160" height="52" class="d-box"/>
+        <text x="242" y="74" class="d-text">Back-and-forth</text>
+        <text x="242" y="92" class="d-text">questions</text>
+        <path d="M386 78 H424" class="d-arrow"/>
+        <rect x="428" y="52" width="188" height="52" class="d-box"/>
+        <text x="444" y="74" class="d-text">Hours of writing;</text>
+        <text x="444" y="92" class="d-text">or no SOP at all</text>
+
+        <text x="24" y="164" class="d-text d-strong">After</text>
+        <rect x="24" y="180" width="160" height="72" class="d-box"/>
+        <text x="40" y="202" class="d-text">Doc, description</text>
+        <text x="40" y="220" class="d-text">or screenshot</text>
+        <path d="M184 216 H222" class="d-arrow"/>
+        <rect x="226" y="180" width="160" height="72" class="d-box-accent"/>
+        <text x="242" y="202" class="d-text d-strong">SOaPy</text>
+        <text x="242" y="220" class="d-text">three modes,</text>
+        <text x="242" y="238" class="d-text">one at a time</text>
+        <path d="M386 216 H424" class="d-arrow"/>
+        <rect x="428" y="180" width="188" height="72" class="d-box"/>
+        <text x="444" y="202" class="d-text">Structured SOP,</text>
+        <text x="444" y="220" class="d-text">saved to a Notion</text>
+        <text x="444" y="238" class="d-text">database with metadata</text>
+        <text x="24" y="284" class="d-label">Documentation time cut by 90%</text>
+      </svg>
+      <figcaption>Before and after: from archaeology to a chat that does the digging.</figcaption>
+    </figure>
+
+    <!-- Replace with <figure><img src="images/soapy.png" alt="SOaPy chat interface"></figure> -->
+    <figure class="placeholder">Screenshot placeholder: SOaPy's chat interface, or an SOP it generated.</figure>
+
+    <h2>Tools used</h2>
+    <p class="tools">Python, Streamlit, Claude API, Claude Code, Notion API, Loom.</p>
+
+    <h2>Result</h2>
+    <p>Documentation time cut by 90%, with quality, safety and compliance standards maintained. The SOPs land in a working backlog rather than an archive; open Notion and see immediately what needs review and what is done.</p>
+
+    <a class="back" href="#/">&larr; All builds</a>
+  </div>
+
+  <!-- ============ BOB ============ -->
+  <div id="view-bob" class="view case" hidden>
+    <a class="back" href="#/">&larr; All builds</a>
+    <h1>Bob the Job Tracker</h1>
+    <p class="sub">A multi-agent Zapier system for job applications. Manual prep down 92%; 60 minutes to 5.</p>
+
+    <h2>Problem</h2>
+    <p>Job hunting meant 20+ tabs of roles I meant to apply for (don't judge me) and about an hour of prep per application: rate the fit, research the company, draft the cover letter, log it somewhere. Too much copying, pasting and switching tools; the roles I actually wanted got lost in the tabs.</p>
+
+    <h2>How I thought about it</h2>
+    <p>Research first. Before building anything I pulled apart AIHawk, an open-source job application agent, plus existing tracker templates and job-support GPTs, then mapped my own workflow against them and merged the best ideas. One insight shaped everything: score the CV against the job description before writing a word. Selective beats spray-and-pray; if the match is under 7 out of 10, the workflow stops.</p>
+    <p>Constraints shaped the rest. Zapier's free plan gives 400 activity credits a month, so Bob had to be an MVP: Ryanair, hand luggage only. Hardcoding my CV's document ID skipped a lookup step and freed four credits per run.</p>
+    <p>Bob started as one agent doing the lot. It worked, but the longer his instructions got, the harder it was to find what broke, and one change risked breaking everything. The issue was not Bob; it was the architecture. He got a team.</p>
+
+    <h2>What I built</h2>
+    <p>A multi-agent system in Zapier, delegating through the callAgent tool:</p>
+    <ul>
+      <li>Bob, the orchestrator: collects job details, asks my questions, makes the decisions, logs to Google Sheets</li>
+      <li>Bobby, the CV rating agent: scores the job against my CV out of 10, with reasons and suggested improvements</li>
+      <li>Bobbie, the cover letter agent: drafts the tailored letter straight into Google Docs</li>
+    </ul>
+    <p>Each agent has one job and short instructions. If the cover letters need work, I update that agent; Bob does not even notice. Score 7 or above plus high interest, and a first draft is ready in minutes.</p>
+
+    <figure aria-label="Bob before and after diagram">
+      <svg viewBox="0 0 640 320" role="img" aria-labelledby="bob-d-title">
+        <title id="bob-d-title">Before: one agent doing rating, research, cover letters and logging. After: Bob orchestrates, delegating CV rating to Bobby and cover letters to Bobbie, logging to Google Sheets.</title>
+        <text x="24" y="36" class="d-text d-strong">Before</text>
+        <rect x="24" y="52" width="264" height="88" class="d-box"/>
+        <text x="40" y="76" class="d-text d-strong">Bob, alone</text>
+        <text x="40" y="96" class="d-text">Rates CV, researches, writes</text>
+        <text x="40" y="114" class="d-text">cover letters, logs everything</text>
+        <text x="24" y="166" class="d-label">One very long instruction set; one overworked bot</text>
+
+        <text x="360" y="36" class="d-text d-strong">After</text>
+        <rect x="400" y="52" width="176" height="56" class="d-box-accent"/>
+        <text x="416" y="76" class="d-text d-strong">Bob, orchestrator</text>
+        <text x="416" y="94" class="d-text">decisions and logging</text>
+        <path d="M452 108 L412 148" class="d-arrow"/>
+        <path d="M524 108 L564 148" class="d-arrow"/>
+        <rect x="336" y="152" width="132" height="56" class="d-box"/>
+        <text x="350" y="176" class="d-text d-strong">Bobby</text>
+        <text x="350" y="194" class="d-text">CV rating /10</text>
+        <rect x="492" y="152" width="132" height="56" class="d-box"/>
+        <text x="506" y="176" class="d-text d-strong">Bobbie</text>
+        <text x="506" y="194" class="d-text">cover letter</text>
+        <path d="M488 208 V244" class="d-arrow" transform="translate(-8,0)"/>
+        <rect x="392" y="248" width="184" height="48" class="d-box"/>
+        <text x="408" y="272" class="d-text">Google Sheets + Docs</text>
+        <text x="336" y="316" class="d-label">Score 7+ and high interest: draft ready in minutes</text>
+      </svg>
+      <figcaption>One overworked agent became an orchestrator with two specialists.</figcaption>
+    </figure>
+
+    <!-- Replace with <figure><img src="images/bob.png" alt="Bob the Job Tracker repo on GitHub"></figure> -->
+    <figure class="placeholder">Screenshot placeholder: Bob's GitHub repo or the agent running in Zapier.</figure>
+
+    <h2>Tools used</h2>
+    <p class="tools">Zapier AI agents and the callAgent tool, Zapier Chrome extension, Google Sheets, Google Docs.</p>
+
+    <h2>Result</h2>
+    <p>Manual prep down 92%; 60 minutes to 5. Find a role, hit run, and everything is scored, logged and drafted before the kettle boils.</p>
+    <p class="case-links">
+      See it: <a href="https://github.com/HoopieUX/bob-the-job-tracker">public repo on GitHub</a> &middot;
+      <a href="BOB_MULTI_AGENT_POST_URL">post: Bob becomes a multi-agent system</a> &middot;
+      <a href="BOB_FINISHED_POST_URL">post: Bob fully operational</a>
+    </p>
+
+    <a class="back" href="#/">&larr; All builds</a>
+  </div>
+
+  <!-- ============ HIRING TOOL ============ -->
+  <div id="view-hiring" class="view case" hidden>
+    <a class="back" href="#/">&larr; All builds</a>
+    <h1>People ops hiring assessment tool</h1>
+    <p class="sub">Built by a team of three at an AI safety hackathon; placed 3rd. Surfaced 200+ qualified candidates where keyword search found 20.</p>
+
+    <h2>Problem</h2>
+    <p>Hiring in AI safety filters on keywords and credentials. Candidates apply in silence with no feedback and no idea where they fell short; small organisations lack the bandwidth to review properly, so shortcuts win.</p>
+    <p>As the field grows, more people enter from outside it, often without the standard credentials but aligned with the values the work needs. The current process filters them out before they get a look-in.</p>
+
+    <h2>How I thought about it</h2>
+    <p>Start with the human on both sides, and do not guess. I had been inside a broken hiring process myself; I was once rejected from a job for how I used AI in the application, which is the origin story of half my builds. So the team interviewed me as the candidate. We analysed every AI safety role on 80,000 Hours to ground the hard skills in real demand, and ran a real job description through discovery tooling to surface what keyword search misses.</p>
+    <p>The core bet: score what cannot be taught. Adversarial grit, epistemic rigour, strategic foresight, conceptual engineering; the judgment traits that separate the right hire from the best-credentialed one. Make the bar visible to candidates and consistent for hiring managers.</p>
+
+    <h2>What we built</h2>
+    <p>A two-sided assessment, built in a team of three at a hackathon run by the London Initiative for Safe AI and BlueDot Impact:</p>
+    <ul>
+      <li>Candidates: scored across hard skills, AI literacy and the four judgment traits; answer by text, voice or video</li>
+      <li>Hiring managers: a dashboard of all applicants sorted by readiness, plus a per-candidate report with strengths and recommended next steps</li>
+    </ul>
+    <p>Since the hackathon I have evolved one idea into an adaptive interview: each question is generated from the previous answer, so it cannot be pre-drafted or polished with AI. After a conversation with people ops at Apollo Research about cultural fit scoring feeling like a vibes call, I built their published values into scored traits and added an interviewer prep report that suggests follow-up questions in the company's own language.</p>
+
+    <figure aria-label="Keyword search versus rubric diagram">
+      <svg viewBox="0 0 640 260" role="img" aria-labelledby="hiring-d-title">
+        <title id="hiring-d-title">The same role run through keyword search returns 20 candidates; run through the rubric of hard skills, AI literacy and four judgment traits, it surfaces over 200.</title>
+        <rect x="240" y="24" width="160" height="48" class="d-box"/>
+        <text x="256" y="44" class="d-text d-strong">One real role</text>
+        <text x="256" y="62" class="d-text">same job, two filters</text>
+        <path d="M280 72 L188 112" class="d-arrow"/>
+        <path d="M360 72 L452 112" class="d-arrow"/>
+        <rect x="72" y="116" width="204" height="56" class="d-box"/>
+        <text x="88" y="140" class="d-text d-strong">Keyword search</text>
+        <text x="88" y="158" class="d-text">credentials and buzzwords</text>
+        <rect x="368" y="116" width="220" height="56" class="d-box-accent"/>
+        <text x="384" y="140" class="d-text d-strong">Rubric</text>
+        <text x="384" y="158" class="d-text">skills + AI literacy + 4 traits</text>
+        <path d="M174 172 V204" class="d-arrow"/>
+        <path d="M478 172 V204" class="d-arrow"/>
+        <text x="140" y="232" class="d-text d-strong">20 candidates</text>
+        <text x="432" y="232" class="d-text d-strong">200+ candidates</text>
+      </svg>
+      <figcaption>Same role, completely different pool; broader, more diverse, more aligned.</figcaption>
+    </figure>
+
+    <!-- Replace with <figure><img src="images/hiring.png" alt="Hiring assessment dashboard"></figure> -->
+    <figure class="placeholder">Screenshot placeholder: the dashboard, a candidate report, or the hackathon presentation.</figure>
+
+    <h2>Tools used</h2>
+    <p class="tools">Claude and Claude Code (rubric and proof of concept), Zapier (AI literacy rubric), Jack &amp; Jill (discovery and validation), Gamma and GitHub (presentation and documentation).</p>
+
+    <h2>Result</h2>
+    <p>3rd place out of nearly 30 teams. Tested against a real role: standard keyword search returned 20 candidates; our rubric surfaced 200+, with consistent scoring beyond credentials.</p>
+    <p class="case-links">
+      See it: <a href="https://github.com/HoopieUX/calibre-ai-safety-hackathon">hackathon repo</a> &middot;
+      <a href="https://github.com/HoopieUX/adaptive-interview-concept">adaptive interview concept</a>
+    </p>
+
+    <a class="back" href="#/">&larr; All builds</a>
+  </div>
+
+  <!-- ============ CHATBOT ============ -->
+  <div id="view-chatbot" class="view case" hidden>
+    <a class="back" href="#/">&larr; All builds</a>
+    <h1>Ethical Investment chatbot</h1>
+    <p class="sub">Client work: a compliance-safe support chatbot for a UK ethical finance platform.</p>
+
+    <h2>Problem</h2>
+    <p>Ethical Investment, a UK ethical finance platform supporting council infrastructure projects, had a chatbot users did not trust. Key information was buried in long help articles; answers were vague enough to risk sounding like investment advice; and there was no live help, so anxious users emailed support instead. The team ended up repeating themselves on questions the bot should have handled.</p>
+
+    <h2>How I thought about it</h2>
+    <p>Chatbots are 80% information design, 20% tools. The real risk was not the tech; it was bad information in the wrong place.</p>
+    <p>That meant an audit before a build: every help page, FAQ and the old bot, distilled into a lexicon so the language stayed clear, consistent and calm. Rules live in the directive, facts live in the knowledge base, and safety logic gets built into every layer, because "should I invest?" must never get an answer that sounds like advice.</p>
+    <p>The build itself was trial and error, deliberately. Stress-test with awkward, ambiguous and risky questions; each time it went off track, tweak and re-test. Examples turned out to work better than instructions, and you have to tell a bot to be brief or it rambles.</p>
+
+    <h2>What I built</h2>
+    <ul>
+      <li>A four-file knowledge base (company, products, processes, support) in plain language</li>
+      <li>A compliance-safe directive: no financial advice, ever; route to official risk documents; state clearly that it is a bot</li>
+      <li>Example-based training for the tricky questions, like "should I invest?"</li>
+      <li>A handover pathway to a real human when the bot cannot help</li>
+    </ul>
+    <p>One place to update: change the knowledge file and the bot updates in minutes, no rebuild required.</p>
+
+    <figure aria-label="Chatbot layered system diagram">
+      <svg viewBox="0 0 640 280" role="img" aria-labelledby="bot-d-title">
+        <title id="bot-d-title">A user question passes through the directive, the knowledge base and the lexicon, producing a clear compliant answer, with human handover when the bot cannot help.</title>
+        <rect x="24" y="104" width="140" height="52" class="d-box"/>
+        <text x="40" y="126" class="d-text">User question,</text>
+        <text x="40" y="144" class="d-text">natural language</text>
+        <path d="M164 130 H202" class="d-arrow"/>
+        <rect x="206" y="28" width="240" height="52" class="d-box-accent"/>
+        <text x="222" y="50" class="d-text d-strong">Directive: the rulebook</text>
+        <text x="222" y="68" class="d-text">no financial advice, ever</text>
+        <rect x="206" y="88" width="240" height="52" class="d-box"/>
+        <text x="222" y="110" class="d-text d-strong">Knowledge base: the memory</text>
+        <text x="222" y="128" class="d-text">four files, one place to update</text>
+        <rect x="206" y="148" width="240" height="52" class="d-box"/>
+        <text x="222" y="170" class="d-text d-strong">Lexicon: the shared language</text>
+        <text x="222" y="188" class="d-text">clear, consistent, calm</text>
+        <path d="M446 130 H484" class="d-arrow"/>
+        <rect x="488" y="104" width="132" height="52" class="d-box"/>
+        <text x="504" y="126" class="d-text">Short, compliant,</text>
+        <text x="504" y="144" class="d-text">skimmable answer</text>
+        <rect x="206" y="216" width="240" height="44" class="d-box"/>
+        <text x="222" y="242" class="d-text">Can't help? Handover to a human</text>
+        <path d="M326 200 V212" class="d-arrow"/>
+      </svg>
+      <figcaption>Every layer has one job; safety is built into all of them.</figcaption>
+    </figure>
+
+    <!-- Replace with <figure><img src="images/chatbot.png" alt="Ethical Investment chatbot conversation"></figure> -->
+    <figure class="placeholder">Screenshot placeholder: a chatbot conversation, with client permission.</figure>
+
+    <h2>Tools used</h2>
+    <p class="tools">Zapier Chatbots, ChatGPT (content audit and lexicon), the platform's existing help documentation.</p>
+
+    <h2>Result</h2>
+    <p>Compliance-safe by design: every risky question routes to official documents. Common questions handled instantly, so the support team deals with complaints and edge cases instead of repeats. Users ask natural questions and get short, human answers.</p>
+    <p>No numbers on this one; it is client work and I only publish metrics I can stand behind.</p>
+
+    <a class="back" href="#/">&larr; All builds</a>
+  </div>
+
+</main>
+
+<footer>
+  <p>Georgia Hirth, London. One HTML file; no frameworks, no tracking.</p>
+</footer>
+
+<script>
+  (function () {
+    var routes = {
+      '/soapy':   { id: 'view-soapy',   title: 'SOaPy, the SOP builder | Georgia Hirth' },
+      '/bob':     { id: 'view-bob',     title: 'Bob the Job Tracker | Georgia Hirth' },
+      '/hiring':  { id: 'view-hiring',  title: 'People ops hiring assessment tool | Georgia Hirth' },
+      '/chatbot': { id: 'view-chatbot', title: 'Ethical Investment chatbot | Georgia Hirth' }
+    };
+    var homeTitle = document.title;
+
+    function route() {
+      var hash = window.location.hash;
+      var target = { id: 'view-home', title: homeTitle };
+      var isView = false;
+
+      if (hash.indexOf('#/') === 0) {
+        var match = routes[hash.slice(1)];
+        if (match) { target = match; }
+        isView = true;
+      }
+
+      document.querySelectorAll('.view').forEach(function (view) {
+        view.hidden = view.id !== target.id;
+      });
+      document.title = target.title;
+
+      if (isView || hash === '' || hash === '#') {
+        window.scrollTo(0, 0);
+      } else {
+        var el = document.querySelector(hash);
+        if (el) { el.scrollIntoView(); }
+      }
+    }
+
+    window.addEventListener('hashchange', route);
+    route();
+  })();
+</script>
+
+</body>
+</html>
