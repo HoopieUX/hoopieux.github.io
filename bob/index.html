@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bob the Job Tracker | Georgia Hirth</title>
+<meta name="description" content="Bob, the Job Tracker: an AI agent team that rates jobs, asks me, and only drafts what I say yes to.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Rethink+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F1E4D2;--card:#FBF3E8;--ink:#3B1F33;--line:#E5D5BF;--wm:#FF4D6D;--mg:#FFA62B;--lm:#9BD12E;--tq:#12B5CB;--pl:#7A3B8F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Rethink Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;letter-spacing:-.03em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,56px);font-weight:800}h2{font-size:clamp(30px,4vw,42px);font-weight:800}h3{font-size:21px;font-weight:700}
+p{margin:0}a{color:var(--ink)}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.wrap{max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.card{background:var(--card);border-radius:24px;padding:22px 24px}
+.squig{width:170px;height:14px;display:block;margin-top:10px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;border:3px solid var(--ink);background:var(--card)}
+.pill.lime{background:var(--lm);border-color:var(--lm)}
+.ph{border:3px dashed var(--pl);border-radius:18px;padding:16px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center}
+.lead{font-size:20px;line-height:1.45;margin-top:14px}
+.lead b{font-weight:700}
+.chap{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:20px}
+.chap a{font-weight:700;text-decoration:none;padding:6px 2px;border-bottom:3px solid transparent}
+.chap a:hover,.chap a:focus-visible{border-bottom-color:var(--wm);background:var(--card);outline:none;border-radius:6px 6px 0 0}
+.logos{display:flex;gap:8px;align-items:center;margin-top:18px;flex-wrap:wrap;font-size:14px}
+.logo{border:2px dashed var(--pl);border-radius:10px;padding:6px 10px;font-size:13px}
+.hero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;border:4px solid var(--wm);display:block}
+.ps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ps .card{box-shadow:inset 0 -5px 0 var(--wm)}.ps .card+.card{box-shadow:inset 0 -5px 0 var(--lm)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.switch{display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--card)}
+button{font:inherit;color:var(--ink);cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.switch button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:transparent;font-family:Gabarito,sans-serif;font-weight:700;font-size:17px}
+.switch button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.works{display:grid;grid-template-columns:400px minmax(0,1fr);gap:28px;align-items:start}
+.works img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px;border:4px solid var(--pl);display:block}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.door{min-height:52px;border-radius:14px;border:3px solid var(--ink);background:var(--card);font-family:Gabarito,sans-serif;font-size:18px;font-weight:700}
+.door[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.route{margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--card);font-size:16px}
+.route ol{margin:6px 0 0;padding-left:22px}
+.row{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.bead{flex:0 0 40px;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-family:Gabarito,sans-serif;font-weight:800;font-size:18px}
+.stage{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 0}
+.stage .n{font-size:14px;font-weight:600}
+.stage .t{display:block;font-family:Gabarito,sans-serif;font-size:20px;font-weight:700}
+.stage .more{display:block;margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:15px}
+.dark{background:var(--ink);color:var(--card);border-radius:24px;padding:26px}
+.quote{font-family:Gabarito,sans-serif;font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.25}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.chain span{padding:6px 12px;border-radius:10px;border:3px solid var(--ink);background:var(--bg);font-weight:600;font-size:15px}
+.chain .bt{border-radius:999px;border-color:var(--pl)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{background:var(--card);border-radius:18px;padding:12px 16px;font-size:16px}
+.stat b{display:block;font-family:Gabarito,sans-serif;font-size:32px}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 16px}
+.stop{display:flex;flex-direction:column;gap:10px}
+.chev{height:48px;display:flex;align-items:center;justify-content:center;font-family:Gabarito,sans-serif;font-weight:800;font-size:19px;clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%,8% 50%)}
+.stop .card{display:flex;flex-direction:column;gap:8px;height:100%;padding:16px}
+.stop img,.stop .ph{width:100%;height:170px;object-fit:cover;border-radius:16px}
+.future .card{border:3px dashed var(--ink);background:transparent}
+.soon{position:relative;height:170px;border-radius:16px;overflow:hidden;background:#fff}
+.stop .soon img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:0;filter:blur(5px);transform:scale(1.08)}
+.soonpill{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--ink);color:var(--card);font-family:Gabarito,sans-serif;font-weight:800;font-size:22px;padding:8px 22px;border-radius:999px;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile{background:var(--card);border-radius:20px;padding:18px;border-top:8px solid var(--tq)}
+ol.big{margin:0;padding:0;list-style:none;counter-reset:i;display:flex;flex-direction:column}
+ol.big li{counter-increment:i;display:flex;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+ol.big li::before{content:counter(i);flex:0 0 32px;height:32px;border-radius:999px;background:var(--mg);display:flex;align-items:center;justify-content:center;font-family:Gabarito,sans-serif;font-weight:800}
+.scratch{min-height:200px;text-align:left;border-radius:22px;border:3px solid var(--wm);padding:22px;width:100%;background:repeating-linear-gradient(45deg,var(--mg) 0 14px,var(--wm) 14px 28px)}
+.scratch[aria-expanded=true]{background:var(--card)}
+.scratch .f{display:block;font-family:Gabarito,sans-serif;font-size:21px;font-weight:700;background:var(--card);border-radius:10px;padding:8px 10px}
+.scratch .b{display:block;margin-top:12px;font-size:16px;background:var(--card);border-radius:10px;padding:8px 10px}
+.xfer{background:var(--ink);color:var(--card)}
+.xfer .card{background:var(--card);color:var(--ink)}
+.xgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.skill{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;border:2px solid var(--pl);font-size:14px;font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* process map dialog */
+dialog{border:4px solid var(--ink);border-radius:26px;padding:0;background:var(--card);color:var(--ink);width:min(1120px,96vw);max-height:94vh}
+dialog::backdrop{background:rgba(59,31,51,.75)}
+.dlg{padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.fig{width:100%;aspect-ratio:1100/650;background:var(--bg);border-radius:18px;border:3px solid var(--line)}
+.fig svg{width:100%;height:100%;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;font-weight:600}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:16px;height:16px;border-radius:5px;display:inline-block}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.chip{padding:3px 12px;border-radius:999px;font-weight:700;font-size:14px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:48px;padding:0 20px;border-radius:999px;border:3px solid var(--ink);background:var(--bg);font-family:Gabarito,sans-serif;font-size:17px;font-weight:700}
+.btn.go{background:var(--lm)}.btn:disabled{opacity:.45;cursor:default}
+@media (max-width:860px){.works,.intro{grid-template-columns:1fr}.tiles,.stats{grid-template-columns:1fr 1fr}.road{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.ps,.two,.xgrid,.tiles,.stats,.road,.cap{grid-template-columns:1fr}.lead{font-size:18px}}
+
+.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tagrow span{padding:4px 12px;border-radius:999px;border:2px solid var(--pl);font-size:14px;font-weight:600}
+.stats2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stat em{display:block;font-size:13px;font-style:normal;font-weight:600;margin-top:2px}
+.ul{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.steps .card{display:flex;flex-direction:column;gap:8px;padding:18px}.steps p{font-size:15px}
+figure{margin:0;display:flex;flex-direction:column;gap:8px}.fimg{width:100%;border-radius:18px;border:3px solid var(--line);background:var(--card);display:block}figcaption{font-size:14px}
+.split{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}.arrow{font-family:Gabarito,sans-serif;font-size:36px;font-weight:800}
+.big1{margin:10px 0;padding:18px;border-radius:14px;border:3px solid var(--wm);background:var(--bg);font-family:Gabarito,sans-serif;font-size:22px;font-weight:700;text-align:center}
+.team{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.team>span{flex:1;padding:14px 8px;border-radius:14px;border:3px solid;background:var(--bg);font-family:Gabarito,sans-serif;font-weight:700;text-align:center}
+.lab{display:inline-block;margin-bottom:6px;padding:2px 10px;border-radius:999px;background:var(--bg);font-size:12px;font-weight:700}
+.atwork{margin-top:10px;font-size:15px;padding-top:10px;border-top:1px solid var(--line)}.note2{font-size:14px}
+dialog{width:100vw;max-width:100vw;height:100vh;max-height:100vh;margin:0;border:0;border-radius:0}
+.dlg{max-width:1160px;margin:0 auto;min-height:100%;padding:20px max(5vw,16px)}
+.fig{width:min(100%,calc(50vh*1100/650));margin:0 auto}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.arrow{display:none}}
+@media (max-width:600px){.steps,.stats2{grid-template-columns:1fr}}
+
+/* v6 hierarchy: one rhythm. H2 + one-line sub + visual. 24px between groups, 12px inside */
+.wrap{gap:24px}
+.kicker{font-size:15px;font-weight:700}
+.stack{display:flex;flex-direction:column;gap:12px}
+h1{font-size:clamp(38px,5.4vw,60px)}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+.metrics div{background:var(--card);border-radius:18px;padding:14px 16px;border-top:8px solid var(--wm)}
+.metrics div:nth-child(2){border-top-color:var(--lm)}.metrics div:nth-child(3){border-top-color:var(--tq)}
+.metrics b{display:block;font-family:Gabarito,sans-serif;font-size:44px;line-height:1}.metrics span{font-size:15px;font-weight:600}
+.meta{font-weight:600}.logos{margin-top:0}
+.chap{margin-top:0;padding-top:16px;border-top:2px solid var(--line)}
+.sub{font-size:18px;max-width:760px;margin-top:8px}
+.small{font-size:15px;margin-top:4px}
+.alt{background:var(--card)}.alt .card,.alt .tile,.alt .stat{background:var(--bg)}
+.card,.tile,.stat{background:var(--card)}
+.ps .card,.ps .card+.card{box-shadow:none}
+.tag{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:700;font-size:14px;margin-bottom:6px}
+.tag.wm{background:var(--wm)}.tag.lm{background:var(--lm)}.tag.mg{background:var(--mg)}.tag.tq{background:var(--tq)}
+.ul{font-size:17px;gap:6px;margin-top:6px}
+.h3gap{margin-top:8px;font-size:24px}
+.chips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.chips li{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px;font-weight:600;font-size:15px}
+.alt .chips li{background:var(--bg)}
+.chips b{flex:0 0 32px;height:32px;border-radius:999px;background:var(--mg);display:flex;align-items:center;justify-content:center;font-family:Gabarito,sans-serif}
+.flowmap{display:flex;flex-direction:column;gap:12px}
+.lane{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lane .ln{flex:0 0 70px;font-weight:700;font-size:14px}
+.lane span.n{padding:8px 12px;border-radius:12px;border:3px solid var(--ink);background:var(--bg);font-weight:600;font-size:14px}
+.lane span.o{border-radius:999px}.lane i{font-style:normal;font-weight:800}
+.split{grid-template-columns:minmax(0,.7fr) auto minmax(0,2fr);align-items:stretch}
+.before{display:flex;flex-direction:column;justify-content:center}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.flip{min-height:130px;text-align:left;border-radius:18px;border:3px solid var(--ink);border-top-width:10px;background:var(--card);padding:14px 16px;display:flex;flex-direction:column;gap:6px;justify-content:flex-start}
+.flip .fr{font-family:Gabarito,sans-serif;font-size:20px;font-weight:700;line-height:1.15}
+.flip .hint{font-size:13px;margin-top:auto}
+.flip[aria-pressed=true]{background:var(--bg)}
+.team .flip{min-height:110px}
+.xfer .flip{color:var(--ink)}
+.rule{border:3px solid var(--pl)}
+.stagegrid{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+.stage .bar{display:block;height:4px;border-radius:4px;margin:4px 0 8px}
+@media (max-width:860px){.chips{grid-template-columns:1fr 1fr}.team{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}}
+@media (max-width:600px){.chips,.metrics,.stagegrid{grid-template-columns:1fr}.metrics b{font-size:28px}}
+
+/* v6.1 */
+.metrics{grid-template-columns:1.3fr 1fr}
+.metrics div{display:flex;flex-direction:column;gap:6px}
+.metrics b{font-size:28px;line-height:1.05}
+.metrics .lab{align-self:flex-start;margin:0}
+.metrics .ft{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;font-family:Gabarito,sans-serif;font-size:clamp(18px,2vw,30px);font-weight:800;line-height:1.1}.metrics .ft>*{white-space:nowrap}
+.metrics .ft s{text-decoration-thickness:4px;text-decoration-color:var(--wm)}
+.probgrid{display:grid;grid-template-columns:1fr;gap:16px}
+/* stepper */
+.stepper{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 26px}
+.stepper li{position:relative}
+.stepper li:not(:nth-child(4n))::after{content:"\2192";position:absolute;right:-21px;top:14px;font-family:Gabarito,sans-serif;font-weight:800;font-size:20px}
+.stepper button{width:100%;min-height:96px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border:3px solid transparent;border-radius:16px;background:none;text-align:center}
+.stepper button[aria-pressed=true]{border-color:var(--ink);background:var(--bg)}
+.stepper .bead{flex:0 0 auto;width:44px;height:44px}
+.stepper .t{font-family:Gabarito,sans-serif;font-weight:700;font-size:17px;line-height:1.1}
+.rowlab{grid-column:1/-1;font-size:13px;font-weight:700;margin:0 0 -10px}
+.detail{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--bg);font-size:16px}
+.detail h4{margin:0 0 4px;font-family:Gabarito,sans-serif;font-size:20px}
+/* first workflow map */
+.fmwrap{overflow-x:auto;border-radius:16px;background:var(--bg)}
+.fmwrap svg{display:block;width:100%;min-width:760px;height:auto}
+.fmkey{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;font-weight:600;margin-top:10px;align-items:center}
+.fmkey span{display:inline-flex;align-items:center;gap:6px}
+/* team centred */
+#team .ctr{text-align:center;align-items:center;display:flex;flex-direction:column}
+#team .split{align-items:center}.flip{height:100%}.flip .in{height:100%}
+/* flip cards that really flip */
+.flip{position:relative;padding:0;border:0;background:none;min-height:0;perspective:900px;display:block;width:100%;text-align:left}
+.flip .in{display:grid;transition:transform .55s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.flip[aria-pressed=true] .in{transform:rotateY(180deg)}
+.flip .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:3px solid var(--ink);border-top-width:10px;background:var(--card);padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-height:130px}
+.flip .back{transform:rotateY(180deg);background:var(--bg)}
+.alt .flip .face{background:var(--bg)}.alt .flip .back{background:var(--card)}
+.flip[aria-pressed=true]{background:none}
+.team .flip .face{min-height:110px}
+.flip .sm{font-size:15px}
+.learn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.learn .face{min-height:150px}
+.learn .kick{font-size:13px;font-weight:700;letter-spacing:.02em}
+/* Bobette */
+
+.chain .grp{display:inline-flex;gap:6px;flex-wrap:nowrap;padding:0;border:0;background:none}
+.chain .grp span{padding:6px 10px}
+.why{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.why li{background:var(--bg);border-radius:14px;padding:12px;font-size:15px;font-weight:600;display:flex;flex-direction:column;gap:6px}
+.why li::before{content:"\2715";width:28px;height:28px;border-radius:999px;background:var(--wm);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+/* source of truth hub */
+.hub{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,.8fr);gap:18px;align-items:center}
+.docs{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}
+.doc{position:relative;background:var(--card);padding:16px 16px 14px;border-radius:6px 0 6px 6px;border-left:8px solid var(--tq);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
+.doc::after{content:"";position:absolute;top:0;right:0;width:22px;height:22px;background:var(--line)}
+.doc h3{font-size:19px}
+.botc{width:200px;height:200px;border-radius:999px;background:var(--pl);color:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;font-family:Gabarito,sans-serif;font-weight:800;font-size:24px;line-height:1.1;margin:0 auto}
+.botc small{font-family:'Rethink Sans',sans-serif;font-weight:600;font-size:14px;margin-top:6px}
+.llm{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--mg);font-weight:700;font-size:15px}
+/* transfer */
+.shape{background:var(--card);border-radius:20px;padding:14px}
+.shape svg{display:block;width:100%;height:auto}
+.ptabs{display:flex;flex-wrap:wrap;gap:8px}
+.ptabs button{min-height:44px;padding:0 16px;border-radius:999px;border:3px solid var(--card);background:transparent;color:var(--card);font-family:Gabarito,sans-serif;font-weight:700;font-size:16px}
+.ptabs button[aria-selected=true]{background:var(--card);color:var(--ink)}
+.ppanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:14px}
+.ppanel .card h3{font-size:18px;margin-bottom:6px}
+.ppanel ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:16px}
+@media (max-width:860px){.stepper{grid-template-columns:repeat(2,minmax(0,1fr))}.stepper li:nth-child(2n)::after{content:none}.stepper li:not(:nth-child(2n))::after{content:"\2192"}.why{grid-template-columns:1fr 1fr}.hub{grid-template-columns:1fr}.hub .arrow{display:none}.ppanel,.probgrid{grid-template-columns:1fr}#team .split{grid-template-columns:1fr}}
+@media (max-width:600px){.metrics{grid-template-columns:1fr}.learn,.docs{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
+
+/* v6.2 */
+.before .tag{align-self:flex-start}
+.lined .stage{border-top:0;padding:10px 0}
+.lined .stage .d{display:block;font-size:16px}
+.lined .stage[aria-expanded=true] .t{text-decoration:underline;text-decoration-thickness:3px}
+.wcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.wcard{border-radius:20px;overflow:hidden;background:var(--card);color:var(--ink);display:flex;flex-direction:column}
+.wcard .wp{padding:18px 20px}
+.wcard .wp p{font-family:Gabarito,sans-serif;font-size:21px;font-weight:700;line-height:1.2;margin-top:4px}
+.wcard .wt{padding:18px 20px}
+.wcard .wt p{font-size:17px;margin-top:4px}
+.wl{font-size:13px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+#wcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:8px}
+.xcol{padding:8px 28px 12px;border-left:2px solid rgba(251,243,232,.25);display:flex;flex-direction:column;gap:14px;opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.xcol:first-child{border-left:0;padding-left:0}
+.xcol:nth-child(2){transition-delay:.12s}.xcol:nth-child(3){transition-delay:.24s}
+.xcol.in{opacity:1;transform:none}
+.xv{font-family:Gabarito,sans-serif;font-weight:800;font-size:clamp(40px,5vw,60px);letter-spacing:-.04em;line-height:1;color:var(--c)}
+.xcol p{color:var(--card);font-size:18px;line-height:1.45}
+.xchip{align-self:flex-start;border:2px solid var(--c);color:var(--card);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700}
+.a5{display:grid;grid-template-columns:minmax(0,1fr) 60px 230px;align-items:center;gap:16px}
+.a5 .wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.a5 .win{background:var(--card);border-radius:14px;box-shadow:0 10px 24px rgba(59,31,51,.14);overflow:hidden;border-top:8px solid var(--c)}
+.a5 .win:nth-child(1){transform:rotate(-1.5deg)}.a5 .win:nth-child(2){transform:rotate(1.2deg)}.a5 .win:nth-child(3){transform:rotate(1deg)}.a5 .win:nth-child(4){transform:rotate(-1.2deg)}
+.a5 .bar{display:flex;gap:6px;align-items:center;padding:8px 12px;font-size:13px;font-weight:700;border-bottom:1px solid var(--line)}
+.a5 .bar i{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block}
+.a5 .bar b{margin-left:6px;font-family:ui-monospace,Menlo,monospace;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a5 .shot{height:190px;overflow:hidden;background:#fff}.a5 .shot img{width:100%;display:block}
+.a5 .capt{padding:10px 14px 14px}.a5 .capt h3{font-size:19px}.a5 .capt p{font-size:14px}
+.a5 .arrow{font-size:40px;font-weight:800;text-align:center}
+.a5 .botc{width:230px;height:230px;border-radius:50%;background:var(--pl);color:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:Gabarito,sans-serif;font-weight:800;font-size:26px;padding:20px}
+.a5 .botc small{font-family:'Rethink Sans',sans-serif;font-weight:500;font-size:14px;margin-top:6px}
+@media (max-width:860px){.a5{grid-template-columns:1fr}.a5 .arrow{transform:rotate(90deg)}.a5 .botc{margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.xcol{opacity:1;transform:none}}
+.xcard{background:#FBF3E8;color:#3B1F33;border-radius:16px;border-top:10px solid;padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.xcard h3{font-size:20px;line-height:1.25;margin-bottom:6px}
+.xcard p{font-size:16px;line-height:1.45;margin-bottom:6px}
+.xk{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
+@media (max-width:700px){#wcards{grid-template-columns:1fr;gap:24px}.xcol{border-left:0;padding:0}.wcards{grid-template-columns:1fr}}
+/* v7 */
+.lined .stage .hd{display:flex;align-items:baseline;gap:14px}
+.lined .stage .n{font-size:14px;font-weight:600;flex:0 0 auto}
+.lined .stage .t{font-size:24px;font-weight:800}
+.lined .stage .bar{height:4px;margin:8px 0 10px}
+.lined .stage{padding:14px 0}
+.scard{display:flex;flex-direction:column;gap:6px;border-radius:18px;border:3px solid var(--ink);border-top-width:10px;background:var(--card);padding:14px 16px}
+.scard .fr{font-family:Gabarito,sans-serif;font-size:20px;font-weight:700;line-height:1.15}
+.sarea{position:relative;margin-top:auto;min-height:110px;border-radius:12px;background:var(--bg)}
+.sans{padding:12px 14px;display:flex;flex-direction:column;gap:4px}.sans .sm{font-size:16px}
+.sc{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;cursor:grab;touch-action:none}
+.introrej{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:28px;align-items:center}.introrej .sub{margin:0}.rej{margin:0}.rej img{width:100%;display:block;border-radius:16px;box-shadow:0 6px 18px rgba(59,31,51,.12)}
+@media (max-width:860px){.introrej{grid-template-columns:1fr}}
+.learnwrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:stretch}
+.learnimg img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:24px;border:4px solid var(--wm);display:block;aspect-ratio:3/4}
+@media (max-width:860px){.learnwrap{grid-template-columns:1fr}.learnimg img{aspect-ratio:4/3}}
+/* 19 Dec: source of truth as a clean 2x2 grid of file cards */
+.a5{display:block;max-width:none}
+.a5 .wins{gap:20px}
+.a5 .win{transform:none!important;box-shadow:none;border-radius:16px;border-top-width:8px}
+.a5 .bar{padding:10px 14px;font-size:14px}.a5 .bar i{display:none}.a5 .bar b{margin-left:0}
+.a5 .shot{height:260px}
+.a5 .capt{padding:12px 14px 16px}.a5 .capt h3{font-size:20px}.a5 .capt p{font-size:15px}
+#source h2{font-size:clamp(34px,5vw,56px)}
+#source .sub{font-size:clamp(18px,2vw,24px);max-width:none}#source .llm{font-size:clamp(15px,1.6vw,20px);padding:8px 20px}
+.a5 .wins{gap:26px}
+#source.band{background:var(--bg)}
+.a5 .win{background:var(--card);border:3px solid var(--c);border-top:10px solid var(--c);box-shadow:none}
+.a5 .shot{border-bottom:2px solid var(--line)}
+.a5 .bar{padding:14px 18px;font-size:18px}
+.a5 .shot{height:290px}
+.a5 .capt{padding:16px 22px 22px}.a5 .capt h3{font-size:clamp(22px,2.4vw,28px)}.a5 .capt p{font-size:clamp(16px,1.7vw,20px)}
+@media (max-width:600px){.a5 .wins{grid-template-columns:1fr}.a5 .shot{height:200px}}
+/* 19 Dec: Bobette problem and fix, option A */
+.bia{display:grid;grid-template-columns:320px 1fr;gap:32px;align-items:center}.bia img{width:100%;border-radius:22px;border:4px solid var(--pl);display:block}
+.bkick{display:inline-block;margin:0 0 10px;background:var(--pl);color:var(--card);border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px}
+.bsc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bsplit{border-radius:18px;overflow:hidden;border:3px solid var(--c);display:flex;flex-direction:column;background:var(--bg)}
+.btop{background:#FFE3E8;padding:16px 18px}.bbot{padding:16px 18px;flex:1}.bbot p{margin:8px 0 0;font-size:15px}
+.bk{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.bchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.bx{text-decoration:line-through;text-decoration-color:var(--wm);text-decoration-thickness:1.5px;background:#fff;border:2px solid var(--wm);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.bok{background:var(--lm);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+@media (max-width:860px){.bia,.bsc{grid-template-columns:1fr}}
+/* 19 Dec: transfer adds how I'd start + what it changes */
+.xcol p{min-height:4.35em}
+.xstep{display:flex;flex-direction:column;gap:2px;padding-top:12px;border-top:2px solid rgba(251,243,232,.18);color:var(--card)}
+.xstep span:last-child{font-size:17px}
+.xk2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.xstep .xk2{color:var(--c)}
+.xout{background:var(--c);color:var(--ink);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.xout b{font-family:Gabarito,sans-serif;font-size:19px;line-height:1.25}
+@media (max-width:700px){.xcol p{min-height:0}}
+/* 19 Dec: team cards style A, image fills the card */
+#teamCards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#teamCards .face{position:relative;overflow:hidden;height:170px;min-height:0;padding:0;border-top:10px solid var(--c)}
+#teamCards .back{padding:12px 16px;display:flex;flex-direction:column;gap:4px}
+#teamCards .back .kick{font-size:13px;font-weight:700;text-transform:uppercase}#teamCards .back .sm{font-size:16px}#teamCards .back .hint{margin-top:auto;font-size:13px}
+#teamCards .tbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#teamCards .tph{position:absolute;inset:0;background:repeating-linear-gradient(45deg,#EFE2CF 0 12px,#E8D8C1 12px 24px)}
+#teamCards .tlab{position:absolute;left:10px;bottom:10px;background:var(--card);border-radius:12px;padding:6px 12px;border:2px solid var(--ink);display:flex;flex-direction:column}
+#teamCards .tlab .fr{font-family:Gabarito,sans-serif;font-size:21px;font-weight:800;line-height:1.1}#teamCards .tlab .sm{font-size:15px}
+#teamCards .thint{position:absolute;right:10px;top:8px;background:var(--card);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+@media (max-width:860px){#teamCards{grid-template-columns:1fr 1fr}}@media (max-width:520px){#teamCards{grid-template-columns:1fr}}
+/* 19 Dec: approach steps joined to the team slide */
+#approach .asteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+#approach .step{position:relative;background:var(--card);border-radius:20px;border-top:10px solid var(--c);padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px}
+#approach .step:not(:last-child)::after{content:"\2192";position:absolute;right:-16px;top:34px;font-family:Gabarito,sans-serif;font-weight:800;font-size:22px;z-index:2}
+#approach .num{width:40px;height:40px;border-radius:999px;background:var(--c);display:flex;align-items:center;justify-content:center;font-family:Gabarito,sans-serif;font-weight:800;font-size:19px}
+#approach .step p{font-size:16px}
+#approach .dec{margin-top:auto;background:var(--bg);border:3px solid var(--c);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+#approach .dk{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+#approach .dec b{font-family:Gabarito,sans-serif;font-size:18px;line-height:1.2}
+#approach .say{font-size:19px}
+#approach .asteps{grid-auto-rows:1fr}
+#approach .step h3{min-height:2.2em}
+#approach .step p{flex:1}
+#approach .dec{min-height:124px;justify-content:center}
+#approach .opt{background:var(--card);border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+#approach .ol{font-family:Gabarito,sans-serif;font-weight:800;font-size:18px}
+#approach .ba-row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:start}
+#approach .ba-l{font-family:Gabarito,sans-serif;font-weight:800;font-size:17px;padding-top:6px}
+#approach .ba-dots{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+#approach .ba-dots::before{content:"";position:absolute;left:6%;right:6%;top:17px;height:6px;border-radius:6px;background:var(--line)}
+#approach .bd{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:13px;font-weight:600;line-height:1.2}
+#approach .bd i{width:38px;height:38px;border-radius:999px;border:3px solid var(--ink);display:block}
+#approach .bd.me i{background:var(--wm)}#approach .bd.ag i{background:var(--tq)}
+#approach .rkey{display:flex;gap:16px;font-weight:700;font-size:14px}#approach .rkey span{display:inline-flex;align-items:center;gap:6px}#approach .rkey i{width:16px;height:16px;border-radius:999px;display:inline-block;border:2px solid var(--ink)}
+#team .part2{margin-top:0;padding-top:0;border-top:0}
+@media (max-width:900px){#approach .asteps{grid-template-columns:1fr 1fr}#approach .step:nth-child(2)::after{content:none}}
+@media (max-width:760px){#approach .ba-row{grid-template-columns:1fr}#approach .ba-dots{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}#approach .ba-dots::before{display:none}}
+@media (max-width:600px){#approach .asteps{grid-template-columns:1fr}#approach .step::after{content:none!important}}
+#approach .anim .astate{position:relative;height:40px}
+#approach .anim .st{position:absolute;left:0;top:0;font-family:Gabarito,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1;padding:9px 16px;border-radius:999px;transition:opacity .5s ease,transform .6s cubic-bezier(.3,1.5,.5,1)}
+#approach .anim .st-b{background:var(--wm)}#approach .anim .st-w{background:var(--tq);opacity:0;transform:scale(.6)}
+#approach .anim.on .st-b{opacity:0;transform:scale(.9)}#approach .anim.on .st-w{opacity:1;transform:scale(1)}
+#approach .anim .bd i{transition:background .45s ease}
+#approach .anim.on .sw i{background:var(--tq);animation:aflash .7s ease}
+@keyframes aflash{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(18,181,203,.9)}40%{transform:scale(1.35);box-shadow:0 0 0 12px rgba(18,181,203,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(18,181,203,0)}}
+#approach .anim.on .sw:nth-child(3) i{animation-delay:.1s}#approach .anim.on .sw:nth-child(4) i{animation-delay:.2s}#approach .anim.on .sw:nth-child(5) i{animation-delay:.3s}#approach .anim.on .sw:nth-child(6) i{animation-delay:.4s}
+@media (prefers-reduced-motion:reduce){#approach .anim .st,#approach .anim .bd i{transition:none}#approach .anim.on .sw i{animation:none}}
+/* 20 Dec: source of truth = one window, files change on their own (idea D) */
+.sdc{display:grid;grid-template-columns:320px 1fr;gap:24px;align-items:stretch}
+.sdtabs{display:flex;flex-direction:column;gap:12px}
+.sdtabs div{border-radius:16px;padding:16px 18px;background:var(--bg);border-left:8px solid var(--c);opacity:.55;transition:opacity .4s,transform .4s}
+.sdtabs div.on{opacity:1;transform:translateX(6px);background:var(--card);box-shadow:0 0 0 3px var(--c) inset}
+.sdtabs div{cursor:pointer}.sdtabs div:hover{opacity:.85}.sdtabs h3{font-size:21px}.sdtabs p{font-size:16px;margin-top:2px}
+.sdwin{border-radius:18px;overflow:hidden;background:#fff;border:4px solid var(--ink);display:flex;flex-direction:column}
+.sdbar{display:flex;gap:6px;align-items:center;padding:10px 14px;background:var(--ink);color:var(--card);font:600 14px ui-monospace,Menlo,monospace}
+.sdbar i{width:10px;height:10px;border-radius:50%;background:var(--card);opacity:.5}
+.sdpane{position:relative;flex:1;min-height:400px;overflow:hidden}
+.sdpane img{position:absolute;inset:0;width:100%;opacity:0;transition:opacity .6s}
+.sdpane img.on{opacity:1}
+@media (max-width:860px){.sdc{grid-template-columns:1fr}.sdpane{min-height:300px}}
+/* 20 Dec: work slide = case cards (Putting theory into practice) */
+#wcards{gap:16px}
+.wc{background:var(--card);color:var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.wc-hd{background:var(--c);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;font-family:Gabarito,sans-serif;font-weight:800}
+.wc-hd b{font-size:26px}
+.wc-r{padding:12px 18px;border-top:2px solid var(--line)}
+.wc-hd+.wc-r{border-top:0}
+.wc-lb{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;opacity:.75}
+.wc-r p{font-size:16px}
+.wc-from{margin-top:auto;padding:10px 18px;font-size:14px;font-weight:700;background:var(--bg)}
+/* 20 Dec 21:35: theory into practice = layout 1 cards */
+.tp{background:var(--card);color:var(--ink);border-radius:20px;border-top:12px solid var(--c);padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.tp-s{font-family:Gabarito,sans-serif;font-size:25px;font-weight:800;line-height:1.15}
+.tp ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:17px}
+.tp li::marker{font-family:Gabarito,sans-serif;font-weight:800}
+/* 21 Dec: tool logos in header */
+.logos img{height:34px;width:auto;display:block}
+.logos{gap:14px}
+/* 21 Dec: team cards stay 170px tall */
+#teamCards .face{height:170px!important}
+/* 21 Dec: photo + map button end level with the next box */
+.works{align-items:stretch}
+.works>div:first-child{display:flex;flex-direction:column}
+.works>div:first-child img{aspect-ratio:auto;flex:1 1 0;height:0;min-height:240px;object-position:50% 64%}
+@media (max-width:860px){.works>div:first-child img{height:auto;aspect-ratio:1;flex:none}}
+/* 21 Dec: Zapier to Claude = then / arrow / now (option A) */
+.zc{display:flex;flex-direction:column;gap:12px;margin-top:40px}.zc .sub{margin-top:0}
+.zca{display:grid;grid-template-columns:1fr 70px 1fr;gap:14px;align-items:stretch}
+.zcol{border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--card)}
+.zcol.z{border:3px solid #FF4F00}.zcol.c{border:3px solid var(--tq)}
+.zhd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.zwhen{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.zarrow{display:flex;align-items:center;justify-content:center;font-family:Gabarito,sans-serif;font-weight:800;font-size:54px}
+.zlogo{font-family:Gabarito,sans-serif;font-weight:800;font-size:30px;letter-spacing:-.02em}.zlogo::before{content:"";display:inline-block;width:18px;height:6px;background:#FF4F00;margin-right:4px;vertical-align:middle}
+.zlogo2{display:inline-flex;gap:8px;align-items:center;font-family:Gabarito,sans-serif;font-weight:800;font-size:30px}.zlogo2 img{height:34px}
+.zboth{align-self:center;background:var(--ink);color:var(--card);border-radius:999px;padding:8px 20px;font-size:16px}
+@media (max-width:860px){.zca{grid-template-columns:1fr}.zarrow{transform:rotate(90deg)}}
+/* 21 Dec: photo and map button stay put; Under the hood list grows downwards */
+@media (min-width:861px){.works>div:nth-child(2){position:relative}
+#see[hidden]{display:block!important;visibility:hidden}
+#hood:not([hidden]){position:absolute;top:0;left:0;right:0}}
+/* 21 Dec: backgrounds alternate every section; The Lore gets a deeper oat */
+#team.band{border-top:0!important}
+#bobette .bsplit{background:var(--card)}
+.alt #approach .step,.alt #approach .opt{background:var(--bg)}
+.alt #approach .dec{background:var(--card)}
+#evolution.band{background:#E6D3B9}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top"><span class="kicker">Bob, the job tracker</span></div>
+    <div class="intro">
+      <div class="stack">
+        <h1>Bob the Job Tracker</h1>
+        <svg class="squig" viewBox="0 0 170 14" aria-hidden="true"><path d="M3 9 Q 24 1 45 8 T 87 8 T 129 8 T 167 6" fill="none" stroke="#FF4D6D" stroke-width="6" stroke-linecap="round"/></svg>
+        <div class="metrics">
+          <div><span class="lab">Observed</span><b>7 applications in 4 months, 6 interview requests</b><span>August to December 2026</span></div>
+          <div><span class="lab">Cover letter first draft</span><span class="ft"><i style="font-style:normal">1 hour</i><span aria-hidden="true">&rarr;</span>minutes</span><span>Before Bob, it used to take me over an hour but now with Bob, it takes me minutes.</span></div>
+        </div>
+        <p class="meta">Solo build &middot; Live</p>
+        <div class="logos"><img src="images/logo-claude.svg" alt="Claude"><img src="images/logo-google-docs.svg" alt="Google Docs"><img src="images/logo-google-sheets.svg" alt="Google Sheets"><img src="images/logo-google-drive.svg" alt="Google Drive"></div>
+      </div>
+      <div class="hero"><img src="images/01-bob-zapier-hard-hat.webp" alt="Bob, the Job Tracker, in a hard hat with the Zapier logo"></div>
+    </div>
+    <nav class="chap" aria-label="Chapters on this page">
+      <a href="#problem">Problem</a><a href="#works">How Bob works</a><a href="#teamparts">The team</a><a href="#bobette">Bobette</a><a href="#approach">How I started</a><a href="#source">Source of truth</a><a href="#evolution">Plugin</a><a href="#learnt">What I learnt</a><a href="#transfer">At work</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band alt" id="problem">
+  <div class="wrap">
+    <h2>Job hunting was scattered and slow</h2>
+    <div class="introrej"><p class="sub">I was rejected for using AI in a job application, so I built Bob to see how AI could help me land interviews. Along the way I learnt to structure AI and automate workflows, skills I use in everything I build.</p><figure class="rej"><img src="images/13-rejection-message.png" alt="The rejection message: it has been identified that AI has been used to write your cover statement, so we will not be progressing your application"></figure></div>
+    <div class="probgrid">
+      <div class="ps">
+        <div class="card"><span class="tag wm">Problem</span><ul class="ul">
+          <li>Too many tabs and job boards</li><li>At least an hour per cover letter</li><li>No record of what I'd applied for</li></ul></div>
+        <div class="card"><span class="tag lm">Solution</span><ul class="ul">
+          <li>Bob tracks every job in one place</li><li>Bob rates it and asks me</li><li>Bob only drafts what I say yes to</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="works">
+  <div class="wrap">
+    <div class="head"><div><h2>Bob only drafts what I say yes to</h2></div>
+      <div class="switch" role="group" aria-label="View"><button id="vSee" aria-pressed="true">What I see</button><button id="vHood" aria-pressed="false">Under the hood</button></div>
+
+    </div>
+    <div class="works">
+      <div>
+        <img src="images/26-team-photo.webp" alt="The Bob team in the office: Bobette, Bobbie, Bob, Bobby, Bobbie-Checker and CV Tailor">
+        <button class="btn" id="openMap" style="margin-top:16px;width:100%;padding:16px 20px;font-size:18px;background:var(--ink);color:var(--card)">See the full process map</button>
+      </div>
+      <div>
+        <div id="see"><div class="card"><h3>Where I come in</h3><div id="flow"></div></div></div>
+        <div id="hood" hidden>
+          <div class="card" style="padding:8px 22px">
+            <p id="hoodFor" style="font-size:15px;padding:10px 0 4px"></p>
+            <div id="stages" class="lined"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="zc">
+      <h3 class="h3gap">Changing tools: Zapier to Claude</h3>
+      <p class="sub">I built Bob in Zapier first and moved him to Claude when it added skills and connectors; both use a Chrome extension to trigger him.</p>
+      <div class="zca">
+        <div class="zcol z"><div class="zhd"><span class="zlogo">zapier</span><span class="zwhen">Then</span></div><ul class="ul" style="gap:12px"><li><b>Plain, step-by-step instructions</b></li><li><b>Easy to see and plan</b></li><li><b>Bob couldn't go rogue</b></li></ul></div>
+        <div class="zarrow" aria-hidden="true">&rarr;</div>
+        <div class="zcol c"><div class="zhd"><span class="zlogo2"><img src="images/logo-claude.svg" alt="">Claude</span><span class="zwhen">Now</span></div><ul class="ul" style="gap:12px"><li><b>A team, not one long flow</b></li><li><b>Drafts sound like me</b></li><li><b>Easy to add agents, consistent results</b></li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog id="map" aria-labelledby="mapT">
+  <div class="dlg">
+    <div class="top"><h2 id="mapT" style="font-size:28px">Bob's process map</h2><button class="btn" id="closeMap">Close</button></div>
+    <div class="legend" id="legend"></div>
+    <div class="fig"><svg id="svg" viewBox="0 0 1100 650" role="img" aria-label="Flowchart of Bob's stages. The current step is described below the chart."></svg></div>
+    <div class="cap">
+      <div aria-live="polite"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3 id="cT"></h3><span class="chip" id="cA"></span></div>
+        <p id="cL" style="margin-top:6px"></p><p id="cR" style="font-size:15px;margin-top:4px"></p></div>
+      <div><div class="ctl" id="ctl"></div><p id="note" style="font-size:14px;margin-top:8px"></p></div>
+    </div>
+  </div>
+</dialog>
+
+<section class="band alt" id="team">
+  <div class="wrap">
+    <div class="stack part2" id="teamparts" style="gap:24px;scroll-margin-top:20px">
+    <h2>Meet the team <small style="font-family:'Rethink Sans',sans-serif;font-size:.4em;font-weight:400;letter-spacing:0">(so far)</small></h2>
+    <p class="sub">Bob is built from separate parts, each with its own role and decisions to make.</p>
+    <div class="team" id="teamCards"></div>
+    <div class="dark quote">"One job each means I can fix one part without breaking the rest."</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="bobette">
+  <div class="wrap">
+    <div class="bia"><img src="images/03-bobette-reception-four-doors.webp" alt="Bobette at the front desk with four doors: Job, Speaker, Course, Pitch"><div><p class="bkick">Bobette, the routing agent</p><h2>Bob had one route, and I was doing the routing</h2><p class="sub">Bob had my CV and experience, so I started using him for courses, talks and workshop proposals too. Every time, I had to tell him what it was and what to skip. That repeat is where Bobette came in.</p><p class="bkick" style="margin:16px 0 0;background:var(--ink)">Why a routing agent</p><ul class="ul" style="font-size:18px"><li>I stopped doing the routing myself.</li><li>Each type only gets the steps it needs.</li><li>A new type is easy to add without touching the rest.</li></ul></div></div>
+    <div class="bsc">
+      <div class="bsplit" style="--c:var(--wm)"><div class="btop"><span class="bk">Problem</span><h3>A speaker gig got a CV score out of 10</h3></div><div class="bbot"><span class="bk">Bobette now</span><div class="bchips"><span class="bx">CV score /10</span><b>&rarr;</b><span class="bok">Lead with the right experience</span></div><p>Only jobs get a score now.</p></div></div>
+      <div class="bsplit" style="--c:var(--mg)"><div class="btop"><span class="bk">Problem</span><h3>I pointed the way, every single time</h3></div><div class="bbot"><span class="bk">Bobette now</span><div class="bchips"><span class="bx">Me: "this one's a talk"</span><b>&rarr;</b><span class="bok">Bobette picks the route</span></div><p>Bobette only asks me when unsure.</p></div></div>
+      <div class="bsplit" style="--c:var(--lm)"><div class="btop"><span class="bk">Problem</span><h3>Steps he didn't need burned tokens</h3></div><div class="bbot"><span class="bk">Bobette now</span><div class="bchips"><span class="bx">8 steps, every time</span><b>&rarr;</b><span class="bok">Skips what the route doesn't need</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="approachsec">
+  <div class="wrap">
+<div id="approach" class="stack" style="gap:24px;scroll-margin-top:20px">
+    <div><h2>I mapped and researched before I built anything</h2>
+    <p class="sub">How I worked out what Bob should do, from my own workflow to a lean first version.</p></div>
+    <div class="asteps">
+   <div class="step" style="--c:var(--wm)"><span class="num">1</span><h3>Map my own workflow</h3><p>I turned my own job-hunt chats into a step-by-step workflow.</p><div class="dec"><span class="dk">User-first call</span><b>Start from how I actually job hunt</b></div></div>
+   <div class="step" style="--c:var(--mg)"><span class="num">2</span><h3>Research what's out there</h3><p>Job tracker sheets, Notion templates, an open-source job agent (AIHawk) and job-support GPTs.</p><div class="dec"><span class="dk">User-first call</span><b>Only apply where I fit, not spray and pray</b></div></div>
+   <div class="step" style="--c:var(--lm)"><span class="num">3</span><h3>Merge the two</h3><p>I compared my workflow with AIHawk's and kept the best of both.</p><div class="dec"><span class="dk">User-first call</span><b>I keep the calls that matter; the agent does the legwork</b></div></div>
+   <div class="step" style="--c:var(--tq)"><span class="num">4</span><h3>Cut to an MVP</h3><p>Lean means I build only what I need first, the essentials, and leave the nice-to-haves for later.</p><div class="dec"><span class="dk">User-first call</span><b>Essentials first, nice-to-haves later</b></div></div>
+  </div>
+
+<div class="dark quote">"I start with the person who'll use it, even when it's me."</div>
+    <p class="say"><b>Step 3 in practice:</b> I kept the judgement calls for me, and gave the agent the repetitive work.</p>
+    <div class="opt anim" id="anim">    <div class="astate"><span class="st st-b">Before Bob</span><span class="st st-w">With Bob</span></div>
+    <div class="ba-dots"><div class="bd me"><i></i><span>Find a job</span></div><div class="bd me sw"><i></i><span>Read the job</span></div><div class="bd me sw"><i></i><span>Research the company</span></div><div class="bd me sw"><i></i><span>Compare my CV</span></div><div class="bd me sw"><i></i><span>Score it</span></div><div class="bd me sw"><i></i><span>Suggest fixes</span></div><div class="bd me"><i></i><span>Say how much I want it</span></div></div>
+    <div class="rkey"><span><i style="background:var(--wm)"></i>Me</span><span><i style="background:var(--tq)"></i>The agent</span></div>
+   </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="source">
+  <div class="wrap">
+    <h2>Bob is only as strong as his source of truth</h2>
+    <p class="sub">Four sources, one master copy of each. <span class="llm">All four are written for LLMs to read, <u>NOT</u> people</span></p>
+    <div class="sdc">
+    <div class="sdtabs" id="sdtabs">
+      <div style="--c:var(--tq)" class="on"><h3>My CV</h3><p>Laid out so an LLM can match it to a job</p></div>
+      <div style="--c:var(--wm)"><h3>Experience file</h3><p>Every project in detail, ranked so Bob picks the right one</p></div>
+      <div style="--c:var(--lm)"><h3>Writing voice</h3><p>My style rules and real applications, so drafts sound like me</p></div>
+      <div style="--c:var(--mg)"><h3>Edit log (coming soon)</h3><p>Changes I've made to drafts, so Bob checks for them next time</p></div>
+    </div>
+    <div class="sdwin"><div class="sdbar"><i></i><i></i><i></i><span id="sdname">georgia-cv.md</span></div>
+      <div class="sdpane" id="sdpane">
+        <img class="on" src="images/14-cv-file-obsidian.png" alt="Georgia's CV file in Obsidian. Purpose: Georgia's CV in structured markdown, written to be loaded as context by a large language model and used for job applications.">
+        <img src="images/16-experience-index-obsidian.png" alt="Georgia's experience index in Obsidian: properties, About this file, and rules for any AI reading this file.">
+        <img src="images/17-writing-as-georgia-skill.png" alt="The writing-as-georgia plugin's SKILL.md: how to use the skill and the core voice rules.">
+        <img src="images/18-bob-edit-log.png" alt="Bob's edit log: what I change in Bob's cover letters, read by the checker agent on every run.">
+      </div></div>
+  </div>
+  </div>
+</section>
+
+<section class="band" id="evolution">
+  <div class="wrap">
+    <h2>The Lore: <span style="font-weight:400">Bob started as one agent, now he’s a plugin</span></h2>
+    <div class="stats">
+      <div class="stat" style="border-top-color:var(--wm)"><b>5</b>skills</div>
+      <div class="stat" style="border-top-color:var(--mg)"><b>4</b>kinds of opportunity</div>
+      <div class="stat" style="border-top-color:var(--lm)"><b>8</b>stages</div>
+      <div class="stat" style="border-top-color:var(--tq)"><b>3</b>checks before I see a draft</div>
+    </div>
+    <div class="road" id="road"></div>
+  </div>
+</section>
+
+<section class="band alt" id="learnt">
+  <div class="wrap">
+    <h2>What I learnt: how I work now</h2>
+    <p class="sub">Each card represents a way to transfer Bob’s skills to the workplace.</p>
+    <div class="learnwrap">
+      <figure class="learnimg"><img src="images/12-presenting-ai-builders.jpg" alt="Georgia presenting the Zapier version of Bob, the Job Tracker, to a room at AI Builders London"><figcaption>Presenting the Zapier version of Bob at AI Builders London.</figcaption></figure>
+      <div class="learn" id="learnCards"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band xfer" id="transfer">
+  <div class="wrap">
+    <h2>Putting theory into practice</h2>
+    <p class="sub" style="color:var(--card)">A personal build, the same thinking at work. Three systems I'd build for an operations team.</p>
+    <div class="learn" id="wcards"></div>
+  </div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const AG={Bob:'#7A3B8F',Bobby:'#FFA62B',Bobbie:'#9BD12E','bobbie-checker':'#12B5CB',Me:'#FF4D6D'};
+const TYPES=[['job','Job'],['speaker','Speaker'],['course','Course'],['pitch','Pitch']];
+let door='job',view='see',open=-1;
+
+// doors and routes
+const R={job:['Rate: Bobby scores my CV against the job out of 10.','Gate: 7/10 or above, and I actually want it.','Draft: Bobbie writes the letter; cv-tailor tailors my CV summary.'],
+ speaker:['Lead with: no score. Bob picks the experience to lead with.','Gate: my interest is high.','Draft: Bobbie writes it in the format they ask for.'],
+ course:['Lead with: no score. Bob picks the experience to lead with.','Gate: he asks me.','Draft: Bobbie drafts; my CV only if they ask for it.'],
+ pitch:['Lead with: no score. Bob picks the experience to lead with.','Gate: he asks me.','Draft: Bobbie writes it in the format they ask for.']};
+let picked=false;
+function drawDoors(){}
+
+// user flow
+const FLOW=[['Open the page','Run /bob on it'],['Check the type','Bobette asks if unsure'],['Say how keen I am','High, mid or low'],['Say yes','Or "write it anyway"'],['Edit, then tell Bob','It goes in the edit log']];
+const FC=['#FF4D6D','#FFA62B','#9BD12E','#12B5CB','#7A3B8F'];
+$('#flow').innerHTML=FLOW.map((f,i)=>`<div class="row"><span class="bead" style="background:${FC[i]}${i==4?';color:#FBF3E8':''}">${i+1}</span><span><b style="font-family:Gabarito,sans-serif;font-size:19px">${f[0]}</b><br><span style="font-size:15px">${f[1]}</span></span></div>`).join('');
+
+// under the hood stages
+function ST(){const job=door==='job';return[
+ ['Brief','Copies the page word for word and reads the application questions.','Bob','The page and its form, read only.','Nothing. Posts the type and his decisions in chat.'],
+ job?['Rate','Bobby scores it against my CV out of 10.','Bobby','My CV for the score.','Rating, checklist, potential score.']:['Lead with','No score. Bob picks the 2 to 4 experience entries to lead with.','Bob','My experience file.','The lead-with entries.'],
+ ['Ask','Asks how much I really want this.','Bob','Nothing.','Nothing. One question to me.'],
+ ['Log','Adds one row to my tracking Sheet.','Bob','The Sheet’s tabs.','One row in "Jobs I like".'],
+ ['Gate',job?'7/10 and high interest, or Bob stops. Mine to say "write it anyway".':(door==='speaker'?'Bob carries on if my interest is high, otherwise stops.':'Bob asks me: go ahead and draft this?'),'Bob, then me','Rating, and my interest.','Nothing.'],
+ ['Draft',job?'Bobbie writes; cv-tailor writes the CV summary.':(door==='course'?'Bobbie drafts; my CV only if they ask for it.':'Bobbie writes it in the format they ask for.'),job?'Bobbie, cv-tailor':'Bobbie','CV, experience file, my notes, my writing voice.','Plan, answers, letter.'],
+ ['Check','Checks voice, then rules. It never sees Bobbie’s plan.','bobbie-checker','The draft and the sources, not the plan.','Checked draft and a change log.'],
+ ['Hand over','A Google Doc, the Sheet updated, the first draft kept.','Bob','Everything above.','Google Doc, Drafts row, status.']];}
+const SC=['#FF4D6D','#FFA62B','#9BD12E','#12B5CB','#7A3B8F','#FF4D6D','#FFA62B','#9BD12E'];
+open=0;
+open=-1;
+function drawStages(){
+ $('#hoodFor').hidden=true;
+ $('#stages').innerHTML=ST().map((s,i)=>`<button class="stage" data-i="${i}" aria-expanded="${open===i}"><span class="hd"><span class="n">0${i+1}</span><span class="t">${s[0]}</span></span><span class="bar" style="background:${SC[i]}"></span><span class="d">${s[1]}</span></button>`).join('');
+}
+
+$('#stages').addEventListener('click',e=>{const b=e.target.closest('.stage');if(!b)return;const i=+b.dataset.i;open=open===i?-1:i;drawStages();});
+function setView(v){view=v;$('#vSee').setAttribute('aria-pressed',v==='see');$('#vHood').setAttribute('aria-pressed',v==='hood');$('#see').hidden=v!=='see';$('#hood').hidden=v!=='hood';$('.works').style.paddingBottom=(v==='hood'&&matchMedia('(min-width:861px)').matches)?Math.max(0,$('#hood').offsetHeight-$('#see').offsetHeight)+'px':'';}
+$('#vSee').onclick=()=>setView('see');$('#vHood').onclick=()=>setView('hood');
+
+// evolution
+const EV=[['v1 · Zapier','One agent did it all','Scoring, questions, logging and letters, all in one.','images/01-bob-zapier-hard-hat.webp','Zapier Bob in a hard hat','#FF4D6D'],
+ ['v2 · Zapier','Bob got promoted','Bob, Bobby and Bobbie. One job each.','images/02-bob-got-a-promotion.png','Bob gets a promotion','#FFA62B'],
+ ['v3 · Claude skills','A chain of skills','Rebuilt in Claude, plus a checker and a CV tailor.','','[Image: v3, the skill chain]','#9BD12E'],
+ ['v4 · Claude plugin','One plugin','Five skills in one place, with a process map.','','[Image: v4, the plugin]','#12B5CB'],
+ ['v5 · Front desk','Bobette picks the route','Works out what\u2019s come in first.','images/03-bobette-reception-four-doors.webp','Bobette at reception with four doors','#7A3B8F'],
+ ['Coming up','Learn from my edits','An agent that has a rule after the same edit 3 times.','images/18-bob-edit-log.png','Bob\u2019s edit log, blurred, coming soon','#3B1F33']];
+$('#road').innerHTML=EV.map((s,i)=>`<div class="stop${i==5?' future':''}"><div class="chev" style="background:${s[5]};color:${i>=4?'#FBF3E8':'#3B1F33'}">${s[0]}</div><div class="card">${i==5?`<div class="soon"><img src="${s[3]}" alt="${s[4]}"><span class="soonpill">Coming soon</span></div>`:s[3]?`<img src="${s[3]}" alt="${s[4]}">`:`<div class="ph">${s[4]}</div>`}<h3>${s[1]}</h3><p class="small">${s[2]}</p></div></div>`).join('');
+
+
+// first workflow map (redrawn from Georgia's original)
+{const box=(x,y,w,h,lines,kind,fill)=>{let sh;
+  if(kind==='d')sh=`<polygon points="${x},${y-h/2} ${x+w/2},${y} ${x},${y+h/2} ${x-w/2},${y}" fill="${fill||'#FF4D6D'}" stroke="#3B1F33" stroke-width="3"/>`;
+  else sh=`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${kind==='o'?h/2:10}" fill="${fill||'#FBF3E8'}" stroke="#3B1F33" stroke-width="3"/>`;
+  const y0=y-(lines.length-1)*9+5;
+  return sh+lines.map((t,k)=>`<text x="${x}" y="${y0+k*18}" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="${k?500:700}" font-size="${k?14:16}" fill="#3B1F33">${t}</text>`).join('');};
+ const ar=(pts)=>`<polyline points="${pts}" fill="none" stroke="#3B1F33" stroke-width="2.5" marker-end="url(#fa)"/>`;
+ const lab=(x,y,t)=>`<text x="${x}" y="${y}" font-size="15" font-weight="700" fill="#3B1F33">${t}</text>`;
+ let s='<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3B1F33"/></marker></defs>';
+ s+=ar('190,70 248,70')+ar('410,70 468,70')+ar('630,70 688,70')+ar('850,70 908,70');
+ s+=ar('990,102 990,183');
+ s+=ar('900,250 852,250')+ar('690,250 632,250')+ar('470,250 412,250')+ar('250,250 192,250');
+ s+=ar('990,315 990,358');
+ s+=lab(876,240,'Yes')+lab(1002,342,'No');
+ s+=box(110,70,160,64,['Find a job'],'o');
+ s+=box(330,70,160,64,['Add to job board','browser extension']);
+ s+=box(550,70,160,64,['Compare my CV','to the job']);
+ s+=box(770,70,160,64,['Score out of 10','and explain why']);
+ s+=box(990,70,160,64,['Suggest CV','improvements']);
+ s+=box(990,250,180,130,['Do I want it?','Interest high','and 7 or more?'],'d');
+ s+=box(770,250,160,64,['Create a doc','Company Cover Letter']);
+ s+=box(550,250,160,64,['Add my CV and','the job description']);
+ s+=box(330,250,160,64,['Run through','my prompt']);
+ s+=box(110,250,160,64,['First cover letter'],'o',"#9BD12E");
+ s+=box(990,380,100,40,['Stop'],'o');
+ const fm=$('#fmap');if(fm)fm.innerHTML=s;}
+// flip cards
+const flipHTML=(c,i,grp)=>`<button class="flip" data-g="${grp}" data-i="${i}" aria-pressed="false" aria-label="${(c.k?c.k+' ':'')+c.f}. ${c.b}"><span class="in" aria-hidden="true"><span class="face" style="border-top-color:${c.c}">${c.k?`<span class="kick">${c.k}</span>`:''}<span class="fr">${c.f}</span>${c.s?`<span class="sm">${c.s}</span>`:''}<span class="hint">Tap to flip</span></span><span class="face back" style="border-top-color:${c.c}">${c.bk?`<span class="kick">${c.bk}</span>`:''}<span class="sm" style="font-size:17px">${c.b}</span><span class="hint">Tap to flip back</span></span></span></button>`;
+const TEAM=[{f:'Bobette',s:'Front desk',bk:'Why',b:'I work out what\u2019s come in, a job, speaker gig, course or pitch, and pick the route, so nobody has to point the way.',c:'#7A3B8F'},{f:'Bob',s:'The orchestrator',bk:'Why',b:'I run the whole process: I log every job in one place, ask for the go-ahead and hand the work to the others.',c:'#7A3B8F'},{f:'Bobby',s:'The rater',bk:'Why',b:'I score the CV against each job out of 10 and suggest up to three improvements, so only jobs that fit get a letter.',c:'#FFA62B'},{f:'Bobbie',s:'The writer',bk:'Why',b:'I plan and write the cover letter and application answers from the CV, the experience file and the writing voice, so every draft sounds like Georgia.',c:'#9BD12E'},{f:'bobbie-checker',s:'Bobbie\u2019s editor',bk:'Why',b:'I check the letter for voice first, then the hard rules, and fix what fails. I never see Bobbie\u2019s plan, so I read it with fresh eyes.',c:'#12B5CB'},{f:'cv-tailor',s:'The CV person',bk:'Why',b:'I tailor the CV summary and areas of expertise to each job. Bobbie hands that part to me so they can stay on the letter.',c:'#FF4D6D'}];
+const LEARN=[
+ {k:'What I spot',f:'The same correction keeps coming up',bk:'Continuous improvement',b:'I turn the repeat fix into a standard, so nobody has to make it by hand again.',c:'#FF4D6D'},
+ {k:'What I spot',f:'Every request waits for me to point the way',bk:'Delegation',b:'I set up how work gets sorted and routed, so decisions don\u2019t bottleneck on one person.',c:'#FFA62B'},
+ {k:'What I spot',f:'Fixing one thing breaks another',bk:'Systems thinking',b:'I look at how the work is set up before patching the symptom, and split it so each part has one job.',c:'#9BD12E'},
+ {k:'What I spot',f:'A process only makes sense in my head',bk:'Clear handover',b:'I write it down for whoever picks it up next, person or AI, so it doesn\u2019t depend on me.',c:'#12B5CB'}];
+const TP=[['A triage agent for the shared inbox',['Sort each request by type.','Route it to the right person or workflow.','Flag only the unclear ones.'],'var(--wm)'],['An agent that drafts the weekly report',['Pull the data from one master source.',"Draft it in the team\u2019s format.",'A manager signs it off.'],'var(--lm)'],['Splitting one big automation into agents',['Give each agent one job.','Add a check between each step.','Fix one part without breaking the rest.'],'var(--tq)']];
+$('#wcards').innerHTML=TP.map(t=>`<div class="tp" style="--c:${t[2]}"><span class="tp-s">${t[0]}</span><ol>${t[1].map(x=>`<li>${x}</li>`).join('')}</ol></div>`).join('');
+const TIMG={Bob:['images/23-team-bob.webp','55% 22%'],Bobette:['images/20-team-bobette.webp','50% 12%'],Bobby:['images/21-team-bobby.webp','50% 12%'],Bobbie:['images/22-team-bobbie.webp','45% 24%'],'bobbie-checker':['images/24-team-bobbie-checker.webp','50% 28%'],'cv-tailor':['images/25-team-cv-tailor.webp','40% 24%']};
+$('#teamCards').innerHTML=TEAM.map((c,i)=>{const im=TIMG[c.f];return `<button class="flip" data-g="team" data-i="${i}" aria-pressed="false" aria-label="${c.f}, ${c.s}. What I do: ${c.b}"><span class="in" aria-hidden="true"><span class="face" style="--c:${c.c}">${im?`<img class="tbg" src="${im[0]}" alt="" style="object-position:${im[1]}">`:'<span class="tph"></span>'}<span class="thint">Tap to flip</span><span class="tlab"><span class="fr">${c.f}</span><span class="sm">${c.s}</span></span></span><span class="face back" style="--c:${c.c}"><span class="kick">What I do</span><span class="sm">${c.b}</span></span></span></button>`;}).join('');
+$('#learnCards').innerHTML=LEARN.map((c,i)=>`<div class="scard" style="border-top-color:${c.c}"><span class="kick">${c.k}</span><span class="fr">${c.f}</span><div class="sarea"><div class="sans"><span class="kick">${c.bk}</span><span class="sm">${c.b}</span></div><canvas class="sc" tabindex="0" role="button" aria-label="Scratch or press Enter to reveal what I do about it: ${c.bk}"></canvas></div></div>`).join('');
+document.querySelectorAll('#learnCards .sc').forEach(cv=>{
+ const box=cv.parentElement,dpr=window.devicePixelRatio||1;let done=false,down=false;
+ function paint(){const w=box.clientWidth,h=box.clientHeight;cv.width=w*dpr;cv.height=h*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);
+  for(let i=-h;i<w+h;i+=28){x.fillStyle='#FFA62B';x.beginPath();x.moveTo(i,0);x.lineTo(i+14,0);x.lineTo(i+14+h,h);x.lineTo(i+h,h);x.fill();x.fillStyle='#FF4D6D';x.beginPath();x.moveTo(i+14,0);x.lineTo(i+28,0);x.lineTo(i+28+h,h);x.lineTo(i+14+h,h);x.fill();}
+  x.fillStyle='#FBF3E8';x.beginPath();x.roundRect(w/2-90,h/2-20,180,40,999);x.fill();x.fillStyle='#3B1F33';x.font='700 15px Gabarito,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Scratch to reveal',w/2,h/2+1);}
+ paint();
+ function reveal(){if(done)return;done=true;cv.style.transition='opacity .3s';cv.style.opacity=0;setTimeout(()=>cv.remove(),320);}
+ function scratch(e){if(!down||done)return;const r=cv.getBoundingClientRect(),x=cv.getContext('2d');x.globalCompositeOperation='destination-out';x.beginPath();x.arc(e.clientX-r.left,e.clientY-r.top,22,0,7);x.fill();
+  const d=x.getImageData(0,0,cv.width,cv.height).data;let c=0;for(let i=3;i<d.length;i+=64)if(d[i]===0)c++;if(c/(d.length/64)>.45)reveal();}
+ cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);scratch(e);});
+ cv.addEventListener('pointermove',scratch);cv.addEventListener('pointerup',()=>down=false);
+ cv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal();}});
+});
+document.addEventListener('click',e=>{const b=e.target.closest('.flip');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');});
+
+// process map
+const N=[['start','oval',90,55,120,56,'Start','Me','all'],['load','rect',260,55,140,56,'Load sources','Bob','all'],['brief','rect',440,55,150,56,'1. Get the brief','Bob','all'],
+ ['type','diamond',650,60,170,104,'Which type?','Bob','all'],['rate','rect',560,195,150,56,'2. Rate','Bobby','job'],['lead','rect',790,195,150,56,'2. Lead with','Bob','other'],
+ ['ask','rect',680,315,150,56,'3. Ask','Me','all'],['log','rect',480,315,140,56,'4. Log','Bob','all'],['gate','diamond',290,315,150,96,'5. Gate','Me','all'],
+ ['stop','oval',90,315,120,56,'Stop','Bob','all'],['research','diamond',290,450,150,96,'Org known?','Bob','all'],['draft','rect',490,450,140,56,'6. Draft','Bobbie','all'],
+ ['check','rect',670,450,140,56,'7. Check','bobbie-checker','all'],['redraft','diamond',860,450,160,96,'Rule fails?','bobbie-checker','all'],['hand','rect',860,590,140,56,'8. Hand over','Bob','all'],
+ ['fail','oval',1025,450,110,56,'Over to me','Me','all'],['edit','oval',650,590,150,56,'I edit, tell Bob','Me','all']];
+const byId={};N.forEach(n=>byId[n[0]]=n);
+const E=[['start','load','150,55 190,55'],['load','brief','330,55 365,55'],['brief','type','515,55 565,55'],['type','rate','650,112 650,140 560,140 560,167'],['type','lead','650,112 650,140 790,140 790,167'],
+ ['rate','ask','560,223 560,255 680,255 680,287'],['lead','ask','790,223 790,255 680,255 680,287'],['ask','log','605,315 550,315'],['log','gate','410,315 365,315'],['gate','stop','215,315 150,315'],
+ ['gate','research','290,363 290,402'],['research','draft','365,450 420,450'],['draft','check','560,450 600,450'],['check','redraft','740,450 780,450'],['redraft','hand','860,498 860,562'],
+ ['redraft','draft','860,402 860,385 490,385 490,422'],['redraft','fail','940,450 970,450'],['hand','edit','790,590 725,590']];
+const LB=[[520,133,'Job'],[800,133,'Other types'],[165,305,'No'],[300,385,'Yes'],[868,530,'Passes'],[600,378,'Fails (2 redrafts max)'],[944,440,'3rd']];
+const CAP={start:['Start','I run /bob on a job, speaker, course or pitch page.','The page I have open.','Nothing yet.'],
+ load:['Load sources','Bob loads my CV and experience file once, at the start, and says which copy he used.','CV, experience file.','Nothing.'],
+ brief:['1. Get the brief','Copies the page word for word and reads the application form. Notes the format they asked for.','The page and its form.','Nothing.'],
+ type:['Which type?','Bob’s front desk, Bobette, works out what this is and asks if unsure. Jobs go to Rate. Everything else goes to Lead with.','The page, my experience file, my notes.','A "Type" line in chat.'],
+ rate:['2. Rate (jobs only)','Bobby scores my CV against the job out of 10, with a must-have checklist.','My CV.','Rating, checklist, potential score.'],
+ lead:['2. Lead with (other types)','No score. Bob names the 2 to 4 experience entries this should lead with.','My experience file.','The lead-with entries.'],
+ ask:['3. Ask','How interested am I: high, mid or low? That one is mine to answer.','Nothing.','Nothing.'],
+ log:['4. Log','One row goes into my tracking Sheet.','The Sheet’s tabs.','One row in "Jobs I like".'],
+ gate:['5. Gate','','Rating and my interest.','Nothing.'],
+ stop:['Stop','Below the bar, Bob stops. I can still say "write it anyway".','Nothing.','Nothing.'],
+ research:['Org known?','If the company or event is unfamiliar, Bob reads their about page first. Then he drafts.','Their about page, if needed.','Nothing.'],
+ draft:['6. Draft','Bobbie writes in the format they asked for. For jobs, cv-tailor also writes my CV summary and 10 areas of expertise.','CV, experience file, my notes, my writing voice.','Plan, answers, letter.'],
+ check:['7. Check','bobbie-checker checks voice, then hard rules. It never sees Bobbie’s plan.','The draft and the sources, not the plan.','Checked draft and a change log.'],
+ redraft:['Rule fails?','If a hard rule fails, the draft goes back to Bobbie, two times at most. After that it comes to me.','The checker’s result.','Nothing.'],
+ hand:['8. Hand over','A Google Doc, a row in my drafts Sheet, and the first draft kept in chat.','Everything above.','Google Doc, Sheet row, status.'],
+ fail:['Over to me','After two redrafts, Bob stops and shows me the fail instead.','Nothing.','Nothing.'],
+ edit:['After','I edit the doc and tell Bob what changed. After my OK, it goes in the edit log.','My edits.','A new edit-log entry.']};
+const GATE={job:'7/10 or above and I actually want it, or Bob stops. I can still say "write it anyway".',speaker:'Bob carries on if my interest is high, otherwise he stops.',course:'Bob asks me: go ahead and draft this?',pitch:'Bob asks me: go ahead and draft this?'};
+const NOTE={type:['Your turn:','pick a type below'],gate:['Your turn:','nothing is drafted','until I say yes'],redraft:['Your turn:','does the draft','pass the rules?']};
+const NPOS={type:[748,52],gate:[120,238],redraft:[900,508]};
+let mDoor=null,pos='start',hist=[],red=0;
+$('#legend').innerHTML='<span style="margin-right:4px">Who does it:</span>'+Object.entries(AG).map(([k,c])=>`<span><i style="background:${c}"></i>${k==='Me'?'Me (Georgia)':k}</span>`).join('');
+function on(n){return n[8]==='all'||!mDoor||(mDoor==='job'?n[8]==='job':n[8]==='other');}
+function drawMap(){
+ let s='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3B1F33"/></marker></defs>';
+ E.forEach(e=>{const o=on(byId[e[0]])&&on(byId[e[1]])?.9:.15;s+=`<polyline points="${e[2]}" fill="none" stroke="#3B1F33" stroke-width="2.5" opacity="${o}" marker-end="url(#ar)"/>`;});
+ LB.forEach(l=>{s+=`<text x="${l[0]}" y="${l[1]}" font-size="14" font-weight="600" fill="#3B1F33" style="paint-order:stroke" stroke="#F1E4D2" stroke-width="5">${l[2]}</text>`;});
+ const seen=new Set(hist.map(h=>h.pos));
+ N.forEach(n=>{const[id,sh,x,y,w,h,lab,ag]=n,c=AG[ag],cur=id===pos,op=on(n)?1:.22;
+  const fill=cur?c:(seen.has(id)?'#E5D5BF':'#FBF3E8'),tc=cur&&(ag==='Bob')?'#FBF3E8':'#3B1F33';
+  let shape=sh==='diamond'?`<polygon points="${x},${y-h/2} ${x+w/2},${y} ${x},${y+h/2} ${x-w/2},${y}"`:`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${sh==='oval'?h/2:12}"`;
+  s+=`<g opacity="${op}">${shape} fill="${fill}" stroke="${c}" stroke-width="${cur?6:4}"/><text x="${x}" y="${y-2}" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="700" font-size="15" fill="${tc}">${lab}</text><text x="${x}" y="${y+15}" text-anchor="middle" font-size="12" fill="${tc}">${ag==='Me'?'Me':ag}</text></g>`;});
+ $('#svg').innerHTML=s;
+ const c=CAP[pos],ag=byId[pos][7];
+ $('#cT').textContent=c[0];$('#cA').textContent=ag==='Me'?'Me (Georgia)':ag;$('#cA').style.background=AG[ag];$('#cA').style.color=ag==='Bob'?'#FBF3E8':'#3B1F33';
+ $('#cL').textContent=pos==='gate'?GATE[mDoor||'job']:c[1];$('#cR').innerHTML='<b>Reads:</b> '+c[2]+' &nbsp; <b>Writes:</b> '+c[3];
+ let b=`<button class="btn" data-a="back"${hist.length?'':' disabled'}>&larr; Back</button>`;
+ b+=pos==='edit'?'<button class="btn go" data-a="restart">Start again</button>':'<button class="btn go" data-a="next">Next &rarr;</button>';
+ $('#ctl').innerHTML=b;
+ $('#note').textContent=hist.length+1+' of '+FLOWPATH.length;
+}
+function go(to,extra){hist.push({pos,red,mDoor});pos=to;if(extra)extra();drawMap();}
+const FLOWPATH=['start','load','brief','type','rate','ask','log','gate','research','draft','check','redraft','hand','edit'];
+const NEXT={};FLOWPATH.forEach((k,i)=>{if(i<FLOWPATH.length-1)NEXT[k]=FLOWPATH[i+1];});
+$('#ctl').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;
+ if(a==='back'){const h=hist.pop();if(h){pos=h.pos;red=h.red;mDoor=h.mDoor;}drawMap();}
+ else if(a.startsWith('t:')){const k=a.slice(2);go(k==='job'?'rate':'lead',()=>{mDoor=k;});}
+ else if(a==='next')go(NEXT[pos]);else if(a==='yes')go('research');else if(a==='no')go('stop');else if(a==='pass')go('hand');
+ else if(a==='failr'){if(red<2)go('draft',()=>{red++;});else go('fail');}
+ else if(a==='restart'){pos='start';hist=[];red=0;mDoor=null;drawMap();}
+ const f=$('#ctl .go');if(f)f.focus();});
+const dlg=$('#map');
+$('#openMap').onclick=()=>{pos='start';hist=[];red=0;mDoor=null;drawMap();dlg.showModal();$('#closeMap').focus();};
+$('#closeMap').onclick=()=>dlg.close();
+dlg.addEventListener('close',()=>$('#openMap').focus());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+
+drawDoors();drawStages();setView('see');
+}
+</script>
+<script>
+(()=>{const el=document.getElementById('anim');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(rm){el.classList.add('on');return;}
+let t;const loop=()=>{el.classList.remove('on');t=setTimeout(()=>{el.classList.add('on');t=setTimeout(loop,3000);},1700);};
+const io=new IntersectionObserver(es=>es.forEach(e=>{clearTimeout(t);if(e.isIntersecting)loop();else el.classList.remove('on');}),{threshold:.5});io.observe(el);})();
+</script>
+<script>
+(()=>{const names=['georgia-cv.md','georgia-experience-index.md','writing-as-georgia/SKILL.md','bob-edit-log.md'];let i=0;
+const tabs=[...document.querySelectorAll('#sdtabs > div')],imgs=[...document.querySelectorAll('#sdpane img')];if(!tabs.length)return;
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let timer=null,paused=false;
+const show=n=>{tabs[i].classList.remove('on');imgs[i].classList.remove('on');i=n;tabs[i].classList.add('on');imgs[i].classList.add('on');document.getElementById('sdname').textContent=names[i];};
+const start=()=>{if(rm||timer)return;timer=setInterval(()=>show((i+1)%4),3000);};
+const stop=()=>{clearInterval(timer);timer=null;};
+tabs.forEach((t,n)=>{t.tabIndex=0;t.setAttribute('role','button');t.addEventListener('click',()=>{stop();paused=true;show(n);});t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t.click();}});});
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!paused)start();}else{stop();paused=false;}}),{threshold:.3}).observe(document.querySelector('.sdc'));})();
+</script>
+</body>
+</html>
