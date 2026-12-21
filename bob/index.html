@@ -365,13 +365,13 @@ h1{font-size:clamp(38px,5.4vw,60px)}
 @media (max-width:760px){#approach .ba-row{grid-template-columns:1fr}#approach .ba-dots{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}#approach .ba-dots::before{display:none}}
 @media (max-width:600px){#approach .asteps{grid-template-columns:1fr}#approach .step::after{content:none!important}}
 #approach .anim .astate{position:relative;height:40px}
-#approach .anim .st{position:absolute;left:0;top:0;font-family:Gabarito,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1;padding:9px 16px;border-radius:999px;transition:opacity .5s ease,transform .6s cubic-bezier(.3,1.5,.5,1)}
+#approach .anim .st{position:absolute;left:0;top:0;font-family:Gabarito,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1;padding:9px 16px;border-radius:999px;transition:opacity .2s ease,transform .25s cubic-bezier(.3,1.5,.5,1)}
 #approach .anim .st-b{background:var(--wm)}#approach .anim .st-w{background:var(--tq);opacity:0;transform:scale(.6)}
 #approach .anim.on .st-b{opacity:0;transform:scale(.9)}#approach .anim.on .st-w{opacity:1;transform:scale(1)}
-#approach .anim .bd i{transition:background .45s ease}
-#approach .anim.on .sw i{background:var(--tq);animation:aflash .7s ease}
+#approach .anim .bd i{transition:background .15s ease}
+#approach .anim.on .sw i{background:var(--tq);animation:aflash .35s ease}
 @keyframes aflash{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(18,181,203,.9)}40%{transform:scale(1.35);box-shadow:0 0 0 12px rgba(18,181,203,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(18,181,203,0)}}
-#approach .anim.on .sw:nth-child(3) i{animation-delay:.1s}#approach .anim.on .sw:nth-child(4) i{animation-delay:.2s}#approach .anim.on .sw:nth-child(5) i{animation-delay:.3s}#approach .anim.on .sw:nth-child(6) i{animation-delay:.4s}
+#approach .anim.on .sw:nth-child(3) i{animation-delay:.04s}#approach .anim.on .sw:nth-child(4) i{animation-delay:.08s}#approach .anim.on .sw:nth-child(5) i{animation-delay:.12s}#approach .anim.on .sw:nth-child(6) i{animation-delay:.16s}
 @media (prefers-reduced-motion:reduce){#approach .anim .st,#approach .anim .bd i{transition:none}#approach .anim.on .sw i{animation:none}}
 /* 20 Dec: source of truth = one window, files change on their own (idea D) */
 .sdc{display:grid;grid-template-columns:320px 1fr;gap:24px;align-items:stretch}
@@ -800,7 +800,7 @@ drawDoors();drawStages();setView('see');
 <script>
 (()=>{const el=document.getElementById('anim');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(rm){el.classList.add('on');return;}
-let t;const loop=()=>{el.classList.remove('on');t=setTimeout(()=>{el.classList.add('on');t=setTimeout(loop,3000);},1700);};
+let t;const loop=()=>{el.classList.remove('on');t=setTimeout(()=>{el.classList.add('on');t=setTimeout(loop,1800);},900);};
 const io=new IntersectionObserver(es=>es.forEach(e=>{clearTimeout(t);if(e.isIntersecting)loop();else el.classList.remove('on');}),{threshold:.5});io.observe(el);})();
 </script>
 <script>
