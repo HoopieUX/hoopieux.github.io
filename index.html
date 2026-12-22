@@ -270,10 +270,10 @@
           <p class="metric">Documentation time cut by 90%</p>
           <span class="more">Read the case study</span>
         </a>
-        <a class="card" href="#/bob">
+        <a class="card" href="bob/">
           <h3>Bob the Job Tracker</h3>
-          <p>A multi-agent Zapier system that logs roles, scores my CV against the job description and drafts the cover letter.</p>
-          <p class="metric">Prep down 92%; 60 minutes to 5</p>
+          <p>A Claude plugin that scores a job against my CV and drafts only what I say yes to. First built in Zapier.</p>
+          <p class="metric">Cover letter first drafts: an hour to minutes</p>
           <span class="more">Read the case study</span>
         </a>
         <a class="card" href="#/hiring">
@@ -688,6 +688,7 @@
 
     function route() {
       var hash = window.location.hash;
+      if (hash === '#/bob') { window.location.replace('bob/'); return; }
       var target = { id: 'view-home', title: homeTitle };
       var isView = false;
 
