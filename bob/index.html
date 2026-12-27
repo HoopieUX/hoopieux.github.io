@@ -327,13 +327,18 @@ h1{font-size:clamp(38px,5.4vw,60px)}
 @media (max-width:700px){.xcol p{min-height:0}}
 /* 19 Dec: team cards style A, image fills the card */
 #teamCards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-#teamCards .face{position:relative;overflow:hidden;height:170px;min-height:0;padding:0;border-top:10px solid var(--c)}
+#teamCards .face{position:relative;overflow:hidden;height:206px;min-height:0;padding:0;border-top:10px solid var(--c)}
 #teamCards .back{padding:12px 16px;display:flex;flex-direction:column;gap:4px}
 #teamCards .back .kick{font-size:13px;font-weight:700;text-transform:uppercase}#teamCards .back .sm{font-size:16px}#teamCards .back .hint{margin-top:auto;font-size:13px}
 #teamCards .tbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #teamCards .tph{position:absolute;inset:0;background:repeating-linear-gradient(45deg,#EFE2CF 0 12px,#E8D8C1 12px 24px)}
 #teamCards .tlab{position:absolute;left:10px;bottom:10px;background:var(--card);border-radius:12px;padding:6px 12px;border:2px solid var(--ink);display:flex;flex-direction:column}
 #teamCards .tlab .fr{font-family:Gabarito,sans-serif;font-size:21px;font-weight:800;line-height:1.1}#teamCards .tlab .sm{font-size:15px}
+#teamCards .face:not(.back){display:flex;flex-direction:column}#teamCards .imgbox{position:relative;flex:1;overflow:hidden}
+#teamCards .bar{height:36px;flex:none;background:var(--ink);color:var(--card);display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700}
+#teamCards .bar svg{width:1em;height:1em;flex:none}
+#teamCards .flip:hover .bar{text-decoration:underline;text-underline-offset:3px}
+#teamCards .back{padding-bottom:0}#teamCards .back .bar{margin:auto -16px 0}
 #teamCards .thint{position:absolute;right:10px;top:8px;background:var(--card);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
 @media (max-width:860px){#teamCards{grid-template-columns:1fr 1fr}}@media (max-width:520px){#teamCards{grid-template-columns:1fr}}
 /* 19 Dec: approach steps joined to the team slide */
@@ -405,7 +410,7 @@ h1{font-size:clamp(38px,5.4vw,60px)}
 .logos img{height:34px;width:auto;display:block}
 .logos{gap:14px}
 /* 21 Dec: team cards stay 170px tall */
-#teamCards .face{height:170px!important}
+#teamCards .face{height:206px!important}
 /* 21 Dec: photo + map button end level with the next box */
 .works{align-items:stretch}
 .works>div:first-child{display:flex;flex-direction:column}
@@ -708,7 +713,7 @@ const LEARN=[
 const TP=[['A triage agent for the shared inbox',['Sort each request by type.','Route it to the right person or workflow.','Flag only the unclear ones.'],'var(--wm)'],['An agent that drafts the weekly report',['Pull the data from one master source.',"Draft it in the team\u2019s format.",'A manager signs it off.'],'var(--lm)'],['Splitting one big automation into agents',['Give each agent one job.','Add a check between each step.','Fix one part without breaking the rest.'],'var(--tq)']];
 $('#wcards').innerHTML=TP.map(t=>`<div class="tp" style="--c:${t[2]}"><span class="tp-s">${t[0]}</span><ol>${t[1].map(x=>`<li>${x}</li>`).join('')}</ol></div>`).join('');
 const TIMG={Bob:['images/23-team-bob.webp','55% 22%'],Bobette:['images/20-team-bobette.webp','50% 12%'],Bobby:['images/21-team-bobby.webp','50% 12%'],Bobbie:['images/22-team-bobbie.webp','45% 24%'],'bobbie-checker':['images/24-team-bobbie-checker.webp','50% 28%'],'cv-tailor':['images/25-team-cv-tailor.webp','40% 24%']};
-$('#teamCards').innerHTML=TEAM.map((c,i)=>{const im=TIMG[c.f];return `<button class="flip" data-g="team" data-i="${i}" aria-pressed="false" aria-label="${c.f}, ${c.s}. What I do: ${c.b}"><span class="in" aria-hidden="true"><span class="face" style="--c:${c.c}">${im?`<img class="tbg" src="${im[0]}" alt="" style="object-position:${im[1]}">`:'<span class="tph"></span>'}<span class="thint">Tap to flip</span><span class="tlab"><span class="fr">${c.f}</span><span class="sm">${c.s}</span></span></span><span class="face back" style="--c:${c.c}"><span class="kick">What I do</span><span class="sm">${c.b}</span></span></span></button>`;}).join('');
+$('#teamCards').innerHTML=TEAM.map((c,i)=>{const im=TIMG[c.f];return `<button class="flip" data-g="team" data-i="${i}" aria-pressed="false" aria-label="${c.f}, ${c.s}. What I do: ${c.b}"><span class="in" aria-hidden="true"><span class="face" style="--c:${c.c}"><span class="imgbox">${im?`<img class="tbg" src="${im[0]}" alt="" style="object-position:${im[1]}">`:'<span class="tph"></span>'}<span class="tlab"><span class="fr">${c.f}</span><span class="sm">${c.s}</span></span></span><span class="bar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.5 4.5L21 15"/><path d="M21 20v-5h-5"/></svg>Tap to see what I do</span></span><span class="face back" style="--c:${c.c}"><span class="kick">What I do</span><span class="sm">${c.b}</span><span class="bar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.5 4.5L21 15"/><path d="M21 20v-5h-5"/></svg>Tap to flip back</span></span></span></button>`;}).join('');
 $('#learnCards').innerHTML=LEARN.map((c,i)=>`<div class="scard" style="border-top-color:${c.c}"><span class="kick">${c.k}</span><span class="fr">${c.f}</span><div class="sarea"><div class="sans"><span class="kick">${c.bk}</span><span class="sm">${c.b}</span></div><canvas class="sc" tabindex="0" role="button" aria-label="Scratch or press Enter to reveal what I do about it: ${c.bk}"></canvas></div></div>`).join('');
 document.querySelectorAll('#learnCards .sc').forEach(cv=>{
  const box=cv.parentElement,dpr=window.devicePixelRatio||1;let done=false,down=false;
