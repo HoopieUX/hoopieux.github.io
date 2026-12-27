@@ -327,7 +327,7 @@ h1{font-size:clamp(38px,5.4vw,60px)}
 @media (max-width:700px){.xcol p{min-height:0}}
 /* 19 Dec: team cards style A, image fills the card */
 #teamCards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-#teamCards .face{position:relative;overflow:hidden;height:206px;min-height:0;padding:0;border-top:10px solid var(--c)}
+#teamCards .face{position:relative;overflow:hidden;height:279px;min-height:0;padding:0;border-top:10px solid var(--c)}
 #teamCards .back{padding:12px 16px;display:flex;flex-direction:column;gap:4px}
 #teamCards .back .kick{font-size:13px;font-weight:700;text-transform:uppercase}#teamCards .back .sm{font-size:16px}#teamCards .back .hint{margin-top:auto;font-size:13px}
 #teamCards .tbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -335,6 +335,7 @@ h1{font-size:clamp(38px,5.4vw,60px)}
 #teamCards .tlab{position:absolute;left:10px;bottom:10px;background:var(--card);border-radius:12px;padding:6px 12px;border:2px solid var(--ink);display:flex;flex-direction:column}
 #teamCards .tlab .fr{font-family:Gabarito,sans-serif;font-size:21px;font-weight:800;line-height:1.1}#teamCards .tlab .sm{font-size:15px}
 #teamCards .face:not(.back){display:flex;flex-direction:column}#teamCards .imgbox{position:relative;flex:1;overflow:hidden}
+#teamCards .tbg{object-position:50% 20%!important}
 #teamCards .bar{height:36px;flex:none;background:var(--ink);color:var(--card);display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700}
 #teamCards .bar svg{width:1em;height:1em;flex:none}
 #teamCards .flip:hover .bar{text-decoration:underline;text-underline-offset:3px}
@@ -410,7 +411,7 @@ h1{font-size:clamp(38px,5.4vw,60px)}
 .logos img{height:34px;width:auto;display:block}
 .logos{gap:14px}
 /* 21 Dec: team cards stay 170px tall */
-#teamCards .face{height:206px!important}
+#teamCards .face{height:279px!important}
 /* 21 Dec: photo + map button end level with the next box */
 .works{align-items:stretch}
 .works>div:first-child{display:flex;flex-direction:column}
