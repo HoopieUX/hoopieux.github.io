@@ -440,6 +440,19 @@ h1{font-size:clamp(38px,5.4vw,60px)}
 .alt #approach .dec{background:var(--card)}
 #evolution.band{background:#E6D3B9}
 #works .lined .stage{padding:6px 0}#works #hood .card{padding-top:10px!important;padding-bottom:15px!important}
+
+/* 29 Dec notes */
+@media (min-width:861px){.chap{justify-content:space-between}.zc .one{max-width:none;white-space:nowrap}
+.learnimg{display:flex;flex-direction:column;gap:8px;margin:0}.learnimg img{flex:1 1 0;height:0;aspect-ratio:auto}.learnimg figcaption{margin:0;white-space:nowrap;font-size:15px}}
+#bobette .wrap{gap:36px}#bobette .bia .sub{margin-top:14px}#bobette .bia .ul{margin-top:14px;display:grid;gap:10px}
+.btop{padding:22px 20px;display:grid;gap:8px;align-content:start}.bbot{padding:22px 20px 26px}@media(min-width:861px){.btop{min-height:96px}.btop h3{font-size:20px}}.bchips{gap:10px;margin-top:14px}.bx,.bok{padding:6px 14px}.bbot p{margin-top:16px}
+.bpic{width:100%;max-width:760px;margin:0 auto}.bpic h2{margin-bottom:22px}
+.bpic figure{position:relative;margin:0}.bpic img{width:100%;display:block;border-radius:24px;border:4px solid var(--pl)}
+.bpic ol{list-style:none;margin:0;padding:0}.bpic li{position:absolute;width:42%;background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:12px 16px;font-size:19px;line-height:1.35;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.bpic li b{display:block;font-family:Gabarito,sans-serif;font-size:15px;color:var(--pl)}
+.bpic .t1{left:3%;top:3%;border-color:var(--wm)}.bpic .t2{left:3%;bottom:3%;border-color:var(--pl)}.bpic .t3{right:3%;bottom:3%;border-color:var(--lm)}
+@media(max-width:600px){.bpic li{position:static;width:auto;margin-top:10px;box-shadow:none}}
+header .meta{margin-top:14px}header .logos{gap:26px;margin-top:8px;padding-bottom:6px}header .logos img{height:38px}
 </style>
 </head>
 <body>
@@ -451,11 +464,11 @@ h1{font-size:clamp(38px,5.4vw,60px)}
         <h1>Bob the Job Tracker</h1>
         <svg class="squig" viewBox="0 0 170 14" aria-hidden="true"><path d="M3 9 Q 24 1 45 8 T 87 8 T 129 8 T 167 6" fill="none" stroke="#FF4D6D" stroke-width="6" stroke-linecap="round"/></svg>
         <div class="metrics">
-          <div><span class="lab">Observed</span><b>7 applications in 4 months, 6 interview requests</b><span>August to December 2026</span></div>
+          <div><span class="lab">Observed</span><b>7 applications in 4 months, 6 interview requests</b></div>
           <div><span class="lab">Cover letter first draft</span><span class="ft"><i style="font-style:normal">1 hour</i><span aria-hidden="true">&rarr;</span>minutes</span><span>Before Bob, it used to take me over an hour but now with Bob, it takes me minutes.</span></div>
         </div>
         <p class="meta">Solo build &middot; Live</p>
-        <div class="logos"><img src="images/logo-claude.svg" alt="Claude"><img src="images/logo-google-docs.svg" alt="Google Docs"><img src="images/logo-google-sheets.svg" alt="Google Sheets"><img src="images/logo-google-drive.svg" alt="Google Drive"></div>
+        <div class="logos"><img src="images/logo-claude.svg" alt="Claude"><img src="images/logo-google-docs.svg" alt="Google Docs"><img src="images/logo-google-sheets.svg" alt="Google Sheets"><img src="images/logo-google-drive.svg" alt="Google Drive"><img src="images/logo-chrome-extension.png" alt="Chrome extension"></div>
       </div>
       <div class="hero"><img src="images/01-bob-zapier-hard-hat.webp" alt="Bob, the Job Tracker, in a hard hat with the Zapier logo"></div>
     </div>
@@ -504,7 +517,7 @@ h1{font-size:clamp(38px,5.4vw,60px)}
 
     <div class="zc">
       <h3 class="h3gap">Changing tools: Zapier to Claude</h3>
-      <p class="sub">I built Bob in Zapier first and moved him to Claude when it added skills and connectors; both use a Chrome extension to trigger him.</p>
+      <p class="sub one">I built Bob in Zapier first and moved him to Claude; both use a Chrome extension to trigger him.</p>
       <div class="zca">
         <div class="zcol z"><div class="zhd"><span class="zlogo">zapier</span><span class="zwhen">Then</span></div><ul class="ul" style="gap:12px"><li><b>Plain, step-by-step instructions</b></li><li><b>Easy to see and plan</b></li><li><b>Bob couldn't go rogue</b></li></ul></div>
         <div class="zarrow" aria-hidden="true">&rarr;</div>
@@ -540,12 +553,9 @@ h1{font-size:clamp(38px,5.4vw,60px)}
 
 <section class="band" id="bobette">
   <div class="wrap">
-    <div class="bia"><img src="images/03-bobette-reception-four-doors.webp" alt="Bobette at the front desk with four doors: Job, Speaker, Course, Pitch"><div><p class="bkick">Bobette, the routing agent</p><h2>Bob had one route, and I was doing the routing</h2><p class="sub">Bob had my CV and experience, so I started using him for courses, talks and workshop proposals too. Every time, I had to tell him what it was and what to skip. That repeat is where Bobette came in.</p><p class="bkick" style="margin:16px 0 0;background:var(--ink)">Why a routing agent</p><ul class="ul" style="font-size:18px"><li>I stopped doing the routing myself.</li><li>Each type only gets the steps it needs.</li><li>A new type is easy to add without touching the rest.</li></ul></div></div>
-    <div class="bsc">
-      <div class="bsplit" style="--c:var(--wm)"><div class="btop"><span class="bk">Problem</span><h3>A speaker gig got a CV score out of 10</h3></div><div class="bbot"><span class="bk">Bobette now</span><div class="bchips"><span class="bx">CV score /10</span><b>&rarr;</b><span class="bok">Lead with the right experience</span></div><p>Only jobs get a score now.</p></div></div>
-      <div class="bsplit" style="--c:var(--mg)"><div class="btop"><span class="bk">Problem</span><h3>I pointed the way, every single time</h3></div><div class="bbot"><span class="bk">Bobette now</span><div class="bchips"><span class="bx">Me: "this one's a talk"</span><b>&rarr;</b><span class="bok">Bobette picks the route</span></div><p>Bobette only asks me when unsure.</p></div></div>
-      <div class="bsplit" style="--c:var(--lm)"><div class="btop"><span class="bk">Problem</span><h3>Steps he didn't need</h3></div><div class="bbot"><span class="bk">Bobette now</span><div class="bchips"><span class="bx">8 steps, every time</span><b>&rarr;</b><span class="bok">Skips what the route doesn't need</span></div></div></div>
-    </div>
+    <div class="bpic"><p class="bkick">Bobette, Bob's front desk</p><h2>I started applying for talks, courses and pitches</h2>
+      <figure><img src="images/03-bobette-reception-four-doors.webp" alt="Bobette at the front desk, with a queue and four doors: Job, Speaker, Course, Pitch">
+        <ol><li class="t1"><b>Problem</b>Bob treated them all like jobs.</li><li class="t2"><b>Fix</b>Bobette checks what it is first.</li><li class="t3"><b>Now</b>Each gets only the steps it needs.</li></ol></figure></div>
   </div>
 </section>
 
@@ -555,14 +565,13 @@ h1{font-size:clamp(38px,5.4vw,60px)}
     <div><h2>I mapped and researched before I built anything</h2>
     <p class="sub">How I worked out what Bob should do, from my own workflow to a lean first version.</p></div>
     <div class="asteps">
-   <div class="step" style="--c:var(--wm)"><span class="num">1</span><h3>Map my own workflow</h3><p>I turned my own job-hunt chats into a step-by-step workflow.</p><div class="dec"><span class="dk">User-first call</span><b>Start from how I actually job hunt</b></div></div>
-   <div class="step" style="--c:var(--mg)"><span class="num">2</span><h3>Research what's out there</h3><p>Job tracker sheets, Notion templates, an open-source job agent (AIHawk) and job-support GPTs.</p><div class="dec"><span class="dk">User-first call</span><b>Only apply where I fit, not spray and pray</b></div></div>
-   <div class="step" style="--c:var(--lm)"><span class="num">3</span><h3>Merge the two</h3><p>I compared my workflow with AIHawk's and kept the best of both.</p><div class="dec"><span class="dk">User-first call</span><b>I keep the calls that matter; the agent does the legwork</b></div></div>
-   <div class="step" style="--c:var(--tq)"><span class="num">4</span><h3>Cut to an MVP</h3><p>Lean means I build only what I need first, the essentials, and leave the nice-to-haves for later.</p><div class="dec"><span class="dk">User-first call</span><b>Essentials first, nice-to-haves later</b></div></div>
+   <div class="step" style="--c:var(--wm)"><span class="num">1</span><h3>Map my own workflow</h3><p>I turned my own Claude Code job-hunt chats into a step-by-step workflow.</p><div class="dec"><span class="dk">User-first call</span><b>Start from how I actually job hunt</b></div></div>
+   <div class="step" style="--c:var(--mg)"><span class="num">2</span><h3>Research what's out there</h3><p>Job tracker sheets, Notion templates and an open-source job agent.</p><div class="dec"><span class="dk">User-first call</span><b>Understand what's out there, so I can come up with ideas</b></div></div>
+   <div class="step" style="--c:var(--lm)"><span class="num">3</span><h3>Merge the two</h3><p>I compared my workflow with the research and kept the best of both.</p><div class="dec"><span class="dk">User-first call</span><b>I keep the calls that matter; the agent does the legwork</b></div></div>
+   <div class="step" style="--c:var(--tq)"><span class="num">4</span><h3>Cut to an MVP</h3><p>I do this so something works first. I cut 9 activities to 3 needs and left the desires for later.</p><div class="dec"><span class="dk">User-first call</span><b>Needs first, desires later</b></div></div>
   </div>
 
 <div class="dark quote">"I start with the person who'll use it, even when it's me."</div>
-    <p class="say"><b>Step 3 in practice:</b> I kept the judgement calls for me, and gave the agent the repetitive work.</p>
     <div class="opt anim" id="anim">    <div class="astate"><span class="st st-b">Before Bob</span><span class="st st-w">With Bob</span></div>
     <div class="ba-dots"><div class="bd me"><i></i><span>Find a job</span></div><div class="bd me sw"><i></i><span>Read the job</span></div><div class="bd me sw"><i></i><span>Research the company</span></div><div class="bd me sw"><i></i><span>Compare my CV</span></div><div class="bd me sw"><i></i><span>Score it</span></div><div class="bd me sw"><i></i><span>Suggest fixes</span></div><div class="bd me"><i></i><span>Say how much I want it</span></div></div>
     <div class="rkey"><span><i style="background:var(--wm)"></i>Me</span><span><i style="background:var(--tq)"></i>The agent</span></div>
@@ -611,7 +620,7 @@ h1{font-size:clamp(38px,5.4vw,60px)}
     <h2>What I learnt: how I work now</h2>
     <p class="sub">Each card represents a way to transfer Bob’s skills to the workplace.</p>
     <div class="learnwrap">
-      <figure class="learnimg"><img src="images/12-presenting-ai-builders.jpg" alt="Georgia presenting the Zapier version of Bob, the Job Tracker, to a room at AI Builders London"><figcaption>Presenting the Zapier version of Bob at AI Builders London.</figcaption></figure>
+      <figure class="learnimg"><img src="images/12-presenting-ai-builders.jpg" alt="Georgia presenting the Zapier version of Bob, the Job Tracker, to a room at AI Builders London"><figcaption>Presenting Bob at AI Builders London.</figcaption></figure>
       <div class="learn" id="learnCards"></div>
     </div>
   </div>
