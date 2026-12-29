@@ -446,13 +446,14 @@ h1{font-size:clamp(38px,5.4vw,60px)}
 .learnimg{display:flex;flex-direction:column;gap:8px;margin:0}.learnimg img{flex:1 1 0;height:0;aspect-ratio:auto}.learnimg figcaption{margin:0;white-space:nowrap;font-size:15px}}
 #bobette .wrap{gap:36px}#bobette .bia .sub{margin-top:14px}#bobette .bia .ul{margin-top:14px;display:grid;gap:10px}
 .btop{padding:22px 20px;display:grid;gap:8px;align-content:start}.bbot{padding:22px 20px 26px}@media(min-width:861px){.btop{min-height:96px}.btop h3{font-size:20px}}.bchips{gap:10px;margin-top:14px}.bx,.bok{padding:6px 14px}.bbot p{margin-top:16px}
-.bpic{width:100%;max-width:760px;margin:0 auto}.bpic h2{margin-bottom:22px}
-.bpic figure{position:relative;margin:0}.bpic img{width:100%;display:block;border-radius:24px;border:4px solid var(--pl)}
-.bpic ol{list-style:none;margin:0;padding:0}.bpic li{position:absolute;width:42%;background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:12px 16px;font-size:19px;line-height:1.35;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.bpic li b{display:block;font-family:Gabarito,sans-serif;font-size:15px;color:var(--pl)}
-.bpic .t1{left:3%;top:3%;border-color:var(--wm)}.bpic .t2{left:3%;bottom:3%;border-color:var(--pl)}.bpic .t3{right:3%;bottom:3%;border-color:var(--lm)}
-@media(max-width:600px){.bpic li{position:static;width:auto;margin-top:10px;box-shadow:none}}
+.bmap{display:grid;grid-template-columns:300px 90px minmax(0,1fr)}
+.bmdesk{align-self:center;border:4px solid var(--pl);border-radius:24px;overflow:hidden;background:var(--card)}.bmdesk img{width:100%;height:230px;object-fit:cover;object-position:55% 20%;display:block}.bmdesk p{padding:14px 18px;font:800 22px/1.2 Gabarito,sans-serif}
+.bmap svg{width:100%;height:100%;display:block}.bmroutes{display:grid;gap:14px}
+.bmr{display:grid;grid-template-columns:130px minmax(0,1fr);border-radius:18px;overflow:hidden;background:var(--card);min-height:92px}.bmr b{background:var(--c);display:grid;place-items:center;font:800 23px/1 Gabarito,sans-serif}.bmr p{align-self:center;padding:14px 20px;font-size:19px}
+@media(max-width:800px){.bmap{grid-template-columns:1fr}.bmap svg{display:none}.bmroutes{margin-top:14px}.bmr{grid-template-columns:100px minmax(0,1fr)}}
 header .meta{margin-top:14px}header .logos{gap:26px;margin-top:8px;padding-bottom:6px}header .logos img{height:38px}
+/* no step arrows */
+#approach .step::after{content:none!important}
 </style>
 </head>
 <body>
@@ -553,9 +554,16 @@ header .meta{margin-top:14px}header .logos{gap:26px;margin-top:8px;padding-botto
 
 <section class="band" id="bobette">
   <div class="wrap">
-    <div class="bpic"><p class="bkick">Bobette, Bob's front desk</p><h2>I started applying for talks, courses and pitches</h2>
-      <figure><img src="images/03-bobette-reception-four-doors.webp" alt="Bobette at the front desk, with a queue and four doors: Job, Speaker, Course, Pitch">
-        <ol><li class="t1"><b>Problem</b>Bob treated them all like jobs.</li><li class="t2"><b>Fix</b>Bobette checks what it is first.</li><li class="t3"><b>Now</b>Each gets only the steps it needs.</li></ol></figure></div>
+    <div><p class="bkick">Bobette, Bob's front desk</p><h2>Bob only knew how to apply for jobs</h2>
+      <p class="sub">Then I started applying for talks, courses and pitches, and he treated them all like jobs. So I made Bobette to sort them first.</p></div>
+    <div class="bmap"><div class="bmdesk"><img src="images/20-team-bobette.webp" alt="Bobette waving from the front desk"><p>Bobette asks: what is it?</p></div>
+      <svg viewBox="0 0 90 410" preserveAspectRatio="none" fill="none" stroke-width="8" aria-hidden="true"><path d="M0 205C50 205 40 46 90 46" stroke="#FF4D6D"/><path d="M0 205C50 205 40 152 90 152" stroke="#FFA62B"/><path d="M0 205C50 205 40 258 90 258" stroke="#9BD12E"/><path d="M0 205C50 205 40 364 90 364" stroke="#12B5CB"/></svg>
+      <div class="bmroutes">
+        <div class="bmr" style="--c:var(--wm)"><b>Job</b><p>Scores my CV out of 10 first.</p></div>
+        <div class="bmr" style="--c:var(--mg)"><b>Talk</b><p>No score. Leads with the right experience.</p></div>
+        <div class="bmr" style="--c:var(--lm)"><b>Course</b><p>No score. Uses my CV only if they ask for it.</p></div>
+        <div class="bmr" style="--c:var(--tq)"><b>Pitch</b><p>No score. Written in the format they ask for.</p></div>
+      </div></div>
   </div>
 </section>
 
