@@ -2,7 +2,9 @@
 
 Portfolio: operations systems that start with the person, not the process.
 
-Live at [hoopieux.github.io](https://hoopieux.github.io).
+Live at tbc 
+
+Bob: https://hoopieux.github.io/bob/ 
 
 ## How it works
 
